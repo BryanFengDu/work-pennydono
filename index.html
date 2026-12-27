@@ -583,6 +583,74 @@ table.tb td.mono{font-family:var(--mono);font-size:11.6px;color:#2A2E36}
   .sidecol{min-height:190px;grid-template-rows:1fr 1fr}
   .pieRow{min-height:200px}
 }
+
+/* ===================== 手机端（≤860px）：全部改为上下单列、内容可滚到底 ===================== */
+@media (max-width:860px){
+  .app,#agent{display:block;position:static;inset:auto;height:auto;min-height:100vh;min-height:100dvh;overflow:visible}
+  header.top{position:sticky;top:0;z-index:30;height:52px;padding:0 12px;gap:10px;flex-wrap:nowrap;overflow-x:auto}
+  header.top .crumbs{display:none}
+  header.top .clock,header.top .env{display:none}
+  header.top .mk{min-width:0}
+  header.top .spacesel{display:none}
+  header.top .topright .usr .ro{display:none}
+  header.top .topright .usr{padding-left:8px;border-left:0}
+  header.top .phead-r{display:none}
+  header.top .mk .t1{font-size:12.5px;white-space:normal;line-height:1.25;letter-spacing:.02em}
+  header.top .mk .t2{display:none}
+  aside.side{flex-direction:row;align-items:center;gap:6px;overflow-x:auto;padding:8px 10px;
+    border-right:0;border-bottom:1px solid var(--line);position:sticky;top:52px;z-index:29;
+    background:#FFFFFF;-webkit-overflow-scrolling:touch}
+  aside.side .navsec,aside.side .sidefoot{display:none}
+  aside.side .navi{flex:none;padding:8px 11px;border-radius:8px;font-size:12.6px;white-space:nowrap;gap:7px}
+  aside.side .navi small{display:none}
+  main.view,#agent main{padding:10px 12px 44px}
+
+  /* 云控 */
+  .screen{display:flex;flex-direction:column;gap:10px}
+  .screen>*{grid-column:auto;grid-row:auto}
+  .kstrip{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .kpi{min-height:78px}
+  .mapcard,.vidcard,.trendcard,.barcard,.pieRow{min-height:230px}
+  .sidecol{display:flex;flex-direction:column;gap:10px;min-height:0}
+  .evlist{max-height:260px}
+  .twin{display:flex;flex-direction:column;gap:10px;min-height:0}
+  .twincard{min-height:360px}
+  .twincard .body{min-height:280px}
+  .twinright{grid-template-rows:auto}
+  .card{overflow-x:auto}
+  table.tb{min-width:640px}
+
+  /* 智能体 */
+  .ag-cols{grid-template-columns:1fr !important}
+  .agpreview{position:static;height:auto;min-height:420px;max-height:none}
+  .agentgrid{grid-template-columns:1fr}
+  .mini-stat{grid-template-columns:1fr 1fr;gap:8px}
+  .pagehead{flex-direction:column;align-items:flex-start;gap:10px}
+  .phead-r{flex-wrap:wrap;gap:7px}
+  .ag-row{grid-template-columns:1fr}
+  .wfwrap{grid-template-columns:1fr;min-height:0}
+  .wfcanvas{height:360px}
+  .wfside{max-height:none;overflow:visible}
+  .ag-card{overflow-x:auto}
+  .ag-card .tb2{min-width:560px}
+  .ag-tabs{overflow-x:auto;flex-wrap:nowrap}
+  .ag-tab{flex:none;white-space:nowrap}
+  .chatbody{min-height:200px}
+
+  /* 门户 */
+  #portal .grid4{grid-template-columns:1fr}
+  #portal .pbody{padding:24px 14px 44px}
+  #portal .phead{padding:0 14px}
+  #portal .phead .t1{font-size:12.5px;white-space:normal;line-height:1.3}
+  #portal .phead .todo,#portal .phead .clock,#portal .phead .env{display:none}
+  #portal .phead{height:auto;padding:10px 14px;gap:10px;flex-wrap:wrap}
+  #portal .phead .t1{white-space:normal}
+  #portal .phead .usr{padding-left:0;border-left:0}
+  #portal .phead .usr .ro{display:none}
+  #portal .phead .logout{padding:5px 9px}
+  #portal .wrap h1{font-size:26px}
+  #portal .wrap h1 em{display:block;margin-top:6px}
+}
 </style>
 </head>
 <body>
