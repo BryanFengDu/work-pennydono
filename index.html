@@ -30,11 +30,12 @@ button{font-family:inherit;cursor:pointer}
 ::-webkit-scrollbar-track{background:transparent}
 
 /* ===================== 登录 ===================== */
-#login{position:fixed;inset:0;display:grid;grid-template-columns:1.15fr .85fr;z-index:40}
+#login{position:fixed;inset:0;display:grid;grid-template-columns:1.15fr .85fr;z-index:40;
+  overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
 #login:after{content:"";position:absolute;inset:0;pointer-events:none;
   background-image:linear-gradient(rgba(0,47,167,0.069) 1px,transparent 1px),linear-gradient(90deg,rgba(0,47,167,0.069) 1px,transparent 1px);
   background-size:64px 64px;mask-image:radial-gradient(900px 600px at 30% 40%,#000 30%,transparent 75%)}
-.brandpane{position:relative;padding:64px 68px;display:flex;flex-direction:column;justify-content:space-between;border-right:1px solid var(--line)}
+.brandpane{position:relative;min-height:100vh;padding:64px 68px;display:flex;flex-direction:column;justify-content:space-between;gap:40px;border-right:1px solid var(--line)}
 .bp-top{display:flex;align-items:center;gap:12px}
 .plogo{width:38px;height:38px;border-radius:10px;border:1px solid rgba(0,47,167,0.575);display:grid;place-items:center;
   font-family:var(--mono);font-size:19px;font-weight:700;color:#fff;background:#002FA7;box-shadow:0 6px 14px -8px rgba(0,47,167,.55)}
@@ -55,7 +56,7 @@ button{font-family:inherit;cursor:pointer}
 .layer:nth-child(1) b{color:var(--cyan)} .layer:nth-child(2) b{color:var(--accent2)} .layer:nth-child(3) b{color:var(--violet)}
 .bp-bot{font-size:12px;color:var(--dim2);letter-spacing:.05em;line-height:1.9}
 .bp-bot b{color:#6E7278;font-weight:500}
-.logpane{position:relative;display:flex;align-items:center;justify-content:center;padding:40px;background:linear-gradient(180deg,#FBF8F1,#F7F4EC)}
+.logpane{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px;background:linear-gradient(180deg,#FBF8F1,#F7F4EC)}
 .logcard{width:100%;max-width:408px;padding:34px 32px 30px;border-radius:18px;border:1px solid #E8E2D4;
   background:linear-gradient(165deg,#FFFFFF,#FFFFFF);
   box-shadow:0 30px 60px -34px rgba(30,28,22,.22),0 2px 6px -2px rgba(30,28,22,.06);
@@ -530,6 +531,36 @@ table.tb td.mono{font-family:var(--mono);font-size:11.6px;color:#2A2E36}
 .codebox{background:#F7F4EC;border:1px solid #E7E2D6;border-radius:9px;padding:12px 13px;font-family:var(--mono);font-size:11px;
   color:#6E7278;line-height:1.9;white-space:pre-wrap;word-break:break-all;position:relative}
 .codebox .cp{position:absolute;right:10px;top:9px;font-size:10px;color:#4A6FC4;cursor:pointer}
+
+/* ---- 小屏/矮屏自适应：保证内容不被裁切、可滚动 ---- */
+@media (max-height:900px){
+  .brandpane{padding:44px 54px;gap:28px}
+  .bp-mid h1{font-size:clamp(28px,3.1vw,44px)}
+  .bp-gallery .im{height:120px}
+  .logpane{padding:28px}
+  .logcard{padding:28px 26px 24px}
+}
+@media (max-height:780px){
+  .brandpane{padding:30px 40px;gap:20px}
+  .bp-mid h1{font-size:clamp(24px,2.6vw,34px)}
+  .bp-mid .sub{margin-top:12px;font-size:12px}
+  .bp-gallery .im{height:96px}
+  .bp-bot{font-size:11px;line-height:1.7}
+  .logcard h2{font-size:22px;margin-top:16px}
+  .logcard p.hint{margin-bottom:20px}
+  .field{margin-bottom:12px}
+  .field input{height:44px}
+  .btn-login{height:44px}
+}
+@media (max-height:660px){
+  .bp-gallery{display:none}
+  .brandpane{padding:22px 32px}
+}
+@media (max-width:1180px){
+  #login{grid-template-columns:1fr}
+  .brandpane{min-height:auto;border-right:0;border-bottom:1px solid var(--line)}
+  .logpane{min-height:auto;padding:28px 22px 40px}
+}
 </style>
 </head>
 <body>
