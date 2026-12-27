@@ -30,65 +30,69 @@ button{font-family:inherit;cursor:pointer}
 ::-webkit-scrollbar-track{background:transparent}
 
 /* ===================== 登录 ===================== */
-#login{position:relative;display:grid;grid-template-columns:1.15fr .85fr;z-index:40;
-  min-height:100vh;min-height:100dvh;padding-bottom:env(safe-area-inset-bottom)}
-#login:after{content:"";position:absolute;inset:0;pointer-events:none;
-  background-image:linear-gradient(rgba(0,47,167,0.069) 1px,transparent 1px),linear-gradient(90deg,rgba(0,47,167,0.069) 1px,transparent 1px);
-  background-size:64px 64px;mask-image:radial-gradient(900px 600px at 30% 40%,#000 30%,transparent 75%)}
-.brandpane{position:relative;min-height:100vh;min-height:100dvh;padding:60px 68px 120px;display:flex;flex-direction:column;justify-content:space-between;gap:44px;border-right:1px solid var(--line)}
+#login{position:relative;z-index:40;display:flex;align-items:center;justify-content:center;
+  min-height:100vh;min-height:100dvh;
+  padding:clamp(26px,4.6vh,60px) clamp(20px,4.4vw,72px) clamp(96px,15vh,190px)}
+#login:before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(0,47,167,0.055) 1px,transparent 1px),linear-gradient(90deg,rgba(0,47,167,0.055) 1px,transparent 1px);
+  background-size:68px 68px;mask-image:radial-gradient(760px 520px at 24% 42%,#000 24%,transparent 72%)}
+.lgWrap{position:relative;z-index:1;width:100%;max-width:1176px;
+  display:grid;grid-template-columns:minmax(0,1fr) 416px;align-items:center;gap:clamp(36px,5.6vw,92px)}
+
+.lgBrand{display:flex;flex-direction:column;gap:clamp(22px,3.4vh,40px);min-width:0}
 .bp-top{display:flex;align-items:center;gap:12px}
 .plogo{width:38px;height:38px;border-radius:10px;border:1px solid rgba(0,47,167,0.575);display:grid;place-items:center;
   font-family:var(--mono);font-size:19px;font-weight:700;color:#fff;background:#002FA7;box-shadow:0 6px 14px -8px rgba(0,47,167,.55)}
-.bp-co{font-size:14px;letter-spacing:.06em;color:#3B3F46}
-.bp-co span{display:block;font-size:11px;color:var(--dim2);letter-spacing:.16em;margin-top:3px}
-.bp-mid h1{margin:0;font-size:clamp(34px,3.4vw,54px);line-height:1.16;font-weight:900;letter-spacing:.01em;
-  color:#111317;letter-spacing:-.01em}
-.bp-mid h1 em{font-style:normal;color:var(--accent)}
-.bp-mid .sub{margin-top:18px;font-size:14px;color:var(--dim);letter-spacing:.22em;text-transform:uppercase}
-.bp-mid .desc{margin-top:26px;max-width:520px;font-size:14.5px;line-height:2;color:#6E7278}
-.bp-metrics{margin-top:56px;padding-top:20px;border-top:1px solid #E9E3D5}
-.bp-metrics .mh{display:flex;align-items:center;gap:10px;font-size:10.5px;letter-spacing:.16em;color:#9A9487;margin-bottom:14px}
-.bp-metrics .mh i{font-style:normal;font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:#B3AC9C}
-.layers{margin-top:0;display:flex;gap:10px}
-.layer{flex:1;border:1px solid #E9E3D5;border-radius:12px;padding:15px 15px 14px;background:#FFFFFF}
-.layer b{display:block;font-size:23px;font-family:var(--mono);font-weight:700;letter-spacing:-.01em}
-.layer span{font-size:12px;color:var(--dim2);letter-spacing:.1em}
-.layer:nth-child(1) b{color:var(--cyan)} .layer:nth-child(2) b{color:var(--accent2)} .layer:nth-child(3) b{color:var(--violet)}
-.bp-bot{font-size:12px;color:var(--dim2);letter-spacing:.05em;line-height:1.9}
-.bp-bot b{color:#6E7278;font-weight:500}
-.logpane{position:relative;min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:40px 40px 112px;background:linear-gradient(180deg,#FBF8F1,#F7F4EC)}
-.logcard{width:100%;max-width:408px;padding:34px 32px 30px;border-radius:18px;border:1px solid #E8E2D4;
-  background:linear-gradient(165deg,#FFFFFF,#FFFFFF);
-  box-shadow:0 30px 60px -34px rgba(30,28,22,.22),0 2px 6px -2px rgba(30,28,22,.06);
+.bp-co{font-size:13.6px;letter-spacing:.06em;color:#3B3F46;line-height:1.35}
+.bp-co span{display:block;font-size:9.6px;color:#A6A29A;letter-spacing:.19em;margin-top:4px}
+
+.lgMain h1{margin:0;font-size:clamp(30px,3.15vw,50px);line-height:1.22;font-weight:900;letter-spacing:-.005em;color:#14161A}
+.lgMain h1 em{font-style:normal;color:var(--accent)}
+.lgMain .sub{margin-top:14px;font-size:11.5px;color:#A6A29A;letter-spacing:.28em;text-transform:uppercase}
+.lgMain .desc{margin:20px 0 0;max-width:498px;font-size:13.6px;line-height:2.05;color:#6E7278}
+
+.capList{margin-top:clamp(22px,3.2vh,38px);border-top:1px solid #E9E3D5;padding-top:6px;max-width:520px}
+.capRow{display:flex;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid #EDE7DA}
+.capRow .ci{width:92px;height:58px;flex:none;border-radius:9px;overflow:hidden;border:1px solid #E4DDCB;background:#F3EFE4}
+.capRow .ci img{width:100%;height:100%;object-fit:cover;display:block}
+.capRow b{display:block;font-size:13px;color:#23262C;font-weight:600;letter-spacing:.02em}
+.capRow span{display:block;margin-top:5px;font-size:11.4px;color:#8C8A82;letter-spacing:.01em;line-height:1.6}
+.lgFoot{font-size:11.3px;color:#A6A29A;letter-spacing:.04em;line-height:1.95}
+.lgFoot b{color:#6E7278;font-weight:500}
+
+.lgLogin{display:flex;justify-content:flex-end}
+.logcard{width:100%;max-width:416px;padding:32px 30px 26px;border-radius:18px;border:1px solid #E8E2D4;
+  background:linear-gradient(168deg,#FFFFFF,#FFFFFF);
+  box-shadow:0 34px 70px -40px rgba(30,28,22,.26),0 2px 6px -2px rgba(30,28,22,.05);
   position:relative;overflow:hidden}
 .logcard:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;
-  background:linear-gradient(90deg,#002FA7,#4A6FC4 60%,#B8C7E6)}
-.logcard .tag{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;letter-spacing:.14em;color:#4A6FC4;
-  border:1px solid rgba(0,47,167,0.46);background:rgba(0,47,167,0.115);padding:5px 11px;border-radius:999px}
+  background:linear-gradient(90deg,#002FA7,#4A6FC4 60%,#C3CFE8)}
+.logcard .tag{display:inline-flex;align-items:center;gap:7px;font-size:11px;letter-spacing:.13em;color:#4A6FC4;
+  border:1px solid rgba(0,47,167,0.4);background:rgba(0,47,167,0.09);padding:5px 11px;border-radius:999px}
 .dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(47,143,91,0.198)}
-.logcard h2{margin:22px 0 6px;font-size:26px;font-weight:700;letter-spacing:.02em}
-.logcard p.hint{margin:0 0 30px;font-size:13px;color:var(--dim2);letter-spacing:.04em}
-.field{margin-bottom:16px}
-.field label{display:block;font-size:12px;color:var(--dim);letter-spacing:.1em;margin-bottom:8px}
+.logcard h2{margin:20px 0 5px;font-size:24px;font-weight:700;letter-spacing:.02em}
+.logcard p.hint{margin:0 0 22px;font-size:12.6px;color:var(--dim2);letter-spacing:.03em}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:11.6px;color:var(--dim);letter-spacing:.09em;margin-bottom:7px}
 .field .ipt{position:relative}
-.field input{width:100%;height:48px;background:#FFFFFF;border:1px solid var(--line2);border-radius:10px;color:var(--txt);
-  padding:0 14px 0 44px;font-size:14px;letter-spacing:.04em;outline:none;transition:.2s}
-.field input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,47,167,0.207);background:#FBF9F4}
+.field input{width:100%;height:47px;background:#FFFFFF;border:1px solid var(--line2);border-radius:10px;color:var(--txt);
+  padding:0 14px 0 43px;font-size:13.6px;letter-spacing:.03em;outline:none;transition:.2s}
+.field input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,47,167,0.185);background:#FBF9F4}
 .field svg{position:absolute;left:14px;top:14px;width:18px;height:18px;stroke:var(--dim2);fill:none;stroke-width:1.6}
-.btn-login{width:100%;height:48px;margin-top:8px;border:0;border-radius:10px;color:#fff;font-size:14.5px;letter-spacing:.12em;font-weight:500;
-  background:linear-gradient(96deg,#002FA7,#1F4BC4);box-shadow:0 10px 22px -14px rgba(0,47,167,.8);transition:.2s}
+.btn-login{width:100%;height:47px;margin-top:6px;border:0;border-radius:10px;color:#fff;font-size:14px;letter-spacing:.1em;font-weight:500;
+  background:linear-gradient(96deg,#002FA7,#1F4BC4);box-shadow:0 12px 24px -16px rgba(0,47,167,.85);transition:.2s}
 .btn-login:hover{filter:brightness(1.08)}
-.logerr{height:18px;margin-top:12px;font-size:12.5px;color:var(--red);letter-spacing:.04em}
-.secnote{margin-top:22px;border:1px solid #EAE4D6;border-radius:10px;padding:11px 13px;font-size:12px;color:#7A776E;line-height:1.9;letter-spacing:.02em;background:#FBF9F3}
-.secnote span{display:block;color:#3B3F46;font-size:11.5px;letter-spacing:.08em;margin-bottom:3px}
-.logmeta{display:flex;justify-content:space-between;gap:10px;font-size:10.6px;color:#989285;letter-spacing:.02em;margin:3px 0 0;flex-wrap:wrap;line-height:1.6}
-.logaux{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:#8C8A82;margin:2px 0 14px;letter-spacing:.02em}
+.logerr{height:16px;margin-top:10px;font-size:12.3px;color:var(--red);letter-spacing:.03em}
+.secnote{margin-top:16px;border:1px solid #EAE4D6;border-radius:10px;padding:10px 12px;font-size:11.6px;color:#7A776E;line-height:1.85;background:#FBF9F3}
+.secnote span{display:block;color:#3B3F46;font-size:10.8px;letter-spacing:.08em;margin-bottom:3px}
+.logmeta{font-size:10.6px;color:#989285;letter-spacing:.02em;line-height:1.6}
+.logmeta span{white-space:nowrap}
+.logaux{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:#8C8A82;margin:0 0 12px;letter-spacing:.02em}
 .logaux label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
 .logaux input{width:12px;height:12px;accent-color:#002FA7}
 .logaux a{color:#4A6FC4;cursor:pointer}
 .logaux a:hover{color:#002FA7}
-.logmeta span{white-space:nowrap}
-.logfoot{margin-top:26px;font-size:11.5px;color:#A6A29A;letter-spacing:.05em;line-height:1.8}
+.logfoot{margin-top:18px;padding-top:14px;border-top:1px solid #EFE9DC;font-size:10.8px;color:#A6A29A;letter-spacing:.04em;line-height:1.85}
 .shake{animation:sh .38s}
 @keyframes sh{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 
@@ -184,7 +188,7 @@ main.view{grid-row:2;overflow:auto;padding:14px 16px 16px;display:flex;flex-dire
 .vt .rc{position:absolute;right:7px;top:6px;font-size:9px;font-family:var(--mono);color:#B23B31;display:flex;align-items:center;gap:4px}
 .vt .rc i{width:5px;height:5px;border-radius:50%;background:#B23B31;animation:pulse 1.4s infinite}
 .sidecol{grid-column:3;grid-row:2;display:grid;grid-template-rows:1.12fr .88fr;gap:11px;min-height:0}
-.evlist{flex:1;overflow:hidden;padding:6px 0;position:relative}
+.evlist{flex:1;overflow:auto;padding:6px 0;position:relative}
 .evi{display:grid;grid-template-columns:3px 1fr auto;gap:8px;padding:7px 11px;align-items:center;border-bottom:1px solid rgba(250,247,240,0.5)}
 .evi .bar{width:3px;border-radius:2px;height:26px;background:var(--amber)}
 .evi.l1 .bar{background:var(--red)} .evi.l3 .bar{background:var(--cyan)}
@@ -358,18 +362,6 @@ table.tb td.mono{font-family:var(--mono);font-size:11.6px;color:#2A2E36}
 .pub-row:last-child{border:0}
 .pub-row span{color:#7A776E;font-size:12px}
 
-.bp-gallery{margin-top:52px}
-.bp-gallery .gh{display:flex;align-items:center;gap:10px;font-size:10.5px;letter-spacing:.16em;color:#9A9487;margin-bottom:14px}
-.bp-gallery .gh i{font-style:normal;font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:#B3AC9C}
-.bp-gallery .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
-.bp-gallery .shot{background:#FFFFFF;border:1px solid #E4DDCB;border-radius:11px;overflow:hidden;transition:.2s;box-shadow:0 1px 2px rgba(28,26,20,0.04)}
-.bp-gallery .shot:hover{border-color:rgba(0,47,167,0.32);box-shadow:0 14px 30px -24px rgba(0,47,167,0.45)}
-.bp-gallery .im{height:142px;overflow:hidden;background:#F3EFE4;border-bottom:1px solid #EFE9DB}
-.bp-gallery .im img{width:100%;height:100%;object-fit:cover;display:block}
-.bp-gallery .cap{padding:11px 12px 12px}
-.bp-gallery .cap b{display:block;font-size:12.5px;color:#23262C;font-weight:600;letter-spacing:.02em}
-.bp-gallery .cap span{display:block;margin-top:5px;font-size:10.5px;line-height:1.6;color:#8C8A82;letter-spacing:.01em}
-.bp-gallery .gfoot{margin-top:14px;font-size:11px;line-height:1.8;color:#989285;letter-spacing:.01em}
 
 /* ===================== 系统选择（门户） ===================== */
 #portal{position:fixed;inset:0;z-index:35;display:flex;flex-direction:column;
@@ -433,15 +425,15 @@ table.tb td.mono{font-family:var(--mono);font-size:11.6px;color:#2A2E36}
 #agent{position:fixed;inset:0;z-index:30;display:grid;grid-template-columns:212px 1fr;grid-template-rows:56px 1fr;height:100vh;height:100dvh;background:#F7F4EC}
 #agent header.top{grid-column:1/3}
 #agent aside.side{grid-row:2}
-#agent main{grid-row:2;overflow:auto;padding:14px 16px 16px;display:flex;flex-direction:column;min-height:0}
-#agView{flex:1;display:flex;flex-direction:column;min-height:0}
+#agent main{grid-row:2;overflow-y:auto;overscroll-behavior:contain;padding:14px 16px 40px;display:block;min-height:0}
+#agView{display:flex;flex-direction:column;gap:12px}
 .spacesel{display:flex;align-items:center;gap:8px;border:1px solid #E7E2D6;border-radius:8px;padding:5px 10px;font-size:12px;color:#4B4F56;background:#FFFFFF}
 .spacesel b{color:#191B20;font-weight:500}
 .ag-tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:14px}
 .ag-tab{padding:9px 14px;font-size:12.8px;color:#7A7A78;border-bottom:2px solid transparent;cursor:pointer;letter-spacing:.03em}
 .ag-tab.on{color:#002FA7;border-color:var(--accent);font-weight:500}
-.ag-cols{display:grid;grid-template-columns:1fr 372px;gap:12px;flex:1;min-height:0}
-.ag-pane{display:flex;flex-direction:column;min-height:0;gap:12px;overflow:auto;padding-right:2px}
+.ag-cols{display:grid;grid-template-columns:minmax(0,1fr) 372px;gap:12px;align-items:start}
+.ag-pane{display:flex;flex-direction:column;gap:12px;min-width:0}
 .ag-card{border:1px solid var(--line);border-radius:12px;background:linear-gradient(160deg,#FFFFFF,#FFFFFF);padding:16px 16px}
 .ag-card h4{margin:0 0 12px;font-size:13px;letter-spacing:.04em;color:#23262C;font-weight:600;display:flex;align-items:center;gap:8px}
 .ag-card h4 span{margin-left:auto;font-size:10.5px;color:#8A8578;font-weight:400;letter-spacing:.08em;font-family:var(--mono)}
@@ -475,7 +467,7 @@ table.tb td.mono{font-family:var(--mono);font-size:11.6px;color:#2A2E36}
 
 /* 智能体对话预览 */
 .agpreview{border:1px solid var(--line);border-radius:14px;background:linear-gradient(170deg,#FFFFFF,#FFFFFF);
-  display:flex;flex-direction:column;min-height:0;overflow:hidden}
+  display:flex;flex-direction:column;min-height:0;overflow:hidden;height:calc(100dvh - 156px);max-height:640px;min-height:440px;position:sticky;top:0}
 .agpreview .ph{padding:12px 14px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:9px}
 .agpreview .ph .nm{font-size:12.8px;color:#23262C;font-weight:600}
 .agpreview .ph .st{margin-left:auto;font-size:10px;color:#2F8F5B;display:flex;align-items:center;gap:5px}
@@ -500,7 +492,7 @@ table.tb td.mono{font-family:var(--mono);font-size:11.6px;color:#2A2E36}
 @keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
 
 /* 工作流画布 */
-.wfwrap{display:grid;grid-template-columns:1fr 300px;gap:12px;flex:1;min-height:0}
+.wfwrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:12px;min-height:calc(100dvh - 214px)}
 .wfcanvas{position:relative;border:1px solid var(--line);border-radius:13px;overflow:hidden;
   background:radial-gradient(700px 360px at 30% 10%,rgba(238,233,222,0.35),transparent 70%),#F3F0E6}
 .wfcanvas .gridbg{position:absolute;inset:0;background-image:linear-gradient(rgba(0,47,167,0.081) 1px,transparent 1px),linear-gradient(90deg,rgba(0,47,167,0.081) 1px,transparent 1px);background-size:26px 26px}
@@ -513,7 +505,7 @@ table.tb td.mono{font-family:var(--mono);font-size:11.6px;color:#2A2E36}
 .wfnode .dot2{position:absolute;right:9px;top:9px;width:6px;height:6px;border-radius:50%;background:#8A8578}
 .wfnode.run .dot2{background:#2F8F5B;box-shadow:0 0 0 3px rgba(47,143,91,0.165)}
 .wfline{position:absolute;inset:0;z-index:1;pointer-events:none}
-.wfside{display:flex;flex-direction:column;gap:12px;min-height:0;overflow:auto}
+.wfside{display:flex;flex-direction:column;gap:12px;min-height:0;max-height:calc(100dvh - 214px);overflow:auto}
 .wflog{font-family:var(--mono);font-size:10.8px;line-height:1.95;color:#7A7A78;max-height:230px;overflow:auto}
 .wflog div{white-space:nowrap}
 .wflog b{color:#2F8F5B;font-weight:500}
@@ -533,33 +525,40 @@ table.tb td.mono{font-family:var(--mono);font-size:11.6px;color:#2A2E36}
 .codebox .cp{position:absolute;right:10px;top:9px;font-size:10px;color:#4A6FC4;cursor:pointer}
 
 /* ---- 小屏/矮屏自适应：保证内容不被裁切、可滚动 ---- */
-@media (max-height:900px){
-  .brandpane{padding:40px 54px 96px;gap:28px}
-  .bp-mid h1{font-size:clamp(28px,3.1vw,44px)}
-  .bp-gallery .im{height:120px}
-  .logpane{padding:28px 28px 88px}
-  .logcard{padding:28px 26px 24px}
-}
-@media (max-height:780px){
-  .brandpane{padding:26px 40px 72px;gap:20px}
-  .bp-mid h1{font-size:clamp(24px,2.6vw,34px)}
-  .bp-mid .sub{margin-top:12px;font-size:12px}
-  .bp-gallery .im{height:96px}
-  .bp-bot{font-size:11px;line-height:1.7}
+@media (max-height:880px){
+  .lgWrap{gap:clamp(28px,4vw,64px)}
+  .capRow{padding:11px 0}
+  .capRow .ci{width:80px;height:50px}
+  .logcard{padding:26px 26px 22px}
   .logcard h2{font-size:22px;margin-top:16px}
-  .logcard p.hint{margin-bottom:20px}
+  .logcard p.hint{margin-bottom:18px}
   .field{margin-bottom:12px}
   .field input{height:44px}
   .btn-login{height:44px}
+  .secnote{padding:9px 11px}
 }
-@media (max-height:660px){
-  .bp-gallery{display:none}
-  .brandpane{padding:20px 32px 60px}
+@media (max-height:760px){
+  #login{padding-bottom:clamp(72px,10vh,110px)}
+  .lgBrand{gap:18px}
+  .lgMain .desc{display:none}
+  .capList{margin-top:14px}
+  .capRow{padding:9px 0}
+  .capRow .ci{width:68px;height:43px}
+  .capRow span{display:none}
+  .logcard{padding:22px 22px 18px}
+  .logcard .tag{font-size:10px}
+  .logfoot{margin-top:14px;padding-top:12px}
+  .logmeta{display:none}
 }
-@media (max-width:1180px){
-  #login{grid-template-columns:1fr}
-  .brandpane{min-height:auto;border-right:0;border-bottom:1px solid var(--line)}
-  .logpane{min-height:auto;padding:28px 22px 72px}
+@media (max-height:640px){
+  .capList{display:none}
+  #login{padding-top:20px}
+}
+@media (max-width:1120px){
+  .lgWrap{grid-template-columns:minmax(0,1fr);gap:32px;justify-items:center}
+  .lgBrand{max-width:560px;width:100%}
+  .lgLogin{justify-content:center;width:100%}
+  #login{padding-bottom:clamp(56px,8vh,96px)}
 }
 
 @media (max-height:700px){
@@ -567,6 +566,12 @@ table.tb td.mono{font-family:var(--mono);font-size:11.6px;color:#2A2E36}
   .screen{grid-template-rows:auto minmax(196px,1.1fr) minmax(150px,.85fr)}
   .kpi{min-height:80px}
   .kpi .vl b{font-size:23px}
+}
+@media (max-height:860px){
+  main.view{overflow-y:auto;overscroll-behavior:contain;padding-bottom:26px}
+  main.view .screen{flex:none;min-height:0;grid-template-rows:auto 362px 208px}
+  .evlist{overflow:auto;max-height:none}
+  .twin{flex:none;min-height:520px}
 }
 @media (max-width:1100px){
   .app{grid-template-columns:170px 1fr}
@@ -584,63 +589,62 @@ table.tb td.mono{font-family:var(--mono);font-size:11.6px;color:#2A2E36}
 
 <!-- ===================== 登录页 ===================== -->
 <div id="login">
-  <div class="brandpane">
-    <div class="bp-top">
-      <div class="plogo">P</div>
-      <div class="bp-co">北京陪诺科技有限公司<span>BEIJING PEINUO TECHNOLOGY</span></div>
-    </div>
-    <div class="bp-mid">
-      <h1>陪诺科技<br>统一业务后台</h1>
-      <div class="sub">Unified Business Console</div>
-      <div class="bp-gallery">
-        <div class="gh">能力概览<i>CAPABILITIES</i></div>
-        <div class="shots">
-          <div class="shot">
-            <div class="im"><img src="./login-v2x.jpg" alt="车路云一体化路网"></div>
-            <div class="cap"><b>车路云一体化</b><span>6 个路口 · 48 台路侧设备接入</span></div>
-          </div>
-          <div class="shot">
-            <div class="im"><img src="./login-agent.jpg" alt="AI 智能体知识网络"></div>
-            <div class="cap"><b>AI 智能体平台</b><span>模型 · 知识库 · 工作流 · 多渠道发布</span></div>
-          </div>
-          <div class="shot">
-            <div class="im"><img src="./login-audit.jpg" alt="统一身份与数据审计"></div>
-            <div class="cap"><b>统一身份与审计</b><span>单点登录 · 操作全量留痕</span></div>
-          </div>
-        </div>
-        <div class="gfoot">路侧设备、模型能力与审计记录统一纳管，交付进度可按项目追溯。</div>
+  <div class="lgWrap">
+    <section class="lgBrand">
+      <div class="bp-top">
+        <div class="plogo">P</div>
+        <div class="bp-co">北京陪诺科技有限公司<span>BEIJING PEINUO TECHNOLOGY</span></div>
       </div>
-    </div>
-    <div class="bp-bot"><b>北京陪诺科技有限公司</b> · 企业数字化转型解决方案<br>© 2023 PEINUO TECHNOLOGY · 数据与隐私合规声明</div>
-  </div>
-  <div class="logpane">
-    <div class="logcard" id="logcard">
-      <span class="tag"><i class="dot"></i>统一身份认证 · SINGLE SIGN-ON</span>
-      <h2>统一业务后台登录</h2>
-      <p class="hint">登录后进入系统选择，再进入对应业务系统</p>
-      <div class="logmeta"><span>上次登录 2026-12-27 21:40 · 北京市 · Chrome 131</span></div>
-      <form id="logform" autocomplete="off" style="margin-top:16px">
-        <div class="field">
-          <label>用户名 / USERNAME</label>
-          <div class="ipt">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5S20 17 20 21"/></svg>
-            <input id="u" type="text" placeholder="请输入用户名" value="">
+      <div class="lgMain">
+        <h1>陪诺科技<br><em>统一业务后台</em></h1>
+        <div class="sub">Unified Business Console</div>
+        <p class="desc">面向银行与产业客户的统一管理入口，承载车路云一体化云控平台、AI 智能体平台与统一身份审计，账号权限、操作留痕与数据边界集中纳管。</p>
+        <div class="capList">
+          <div class="capRow">
+            <div class="ci"><img src="./login-v2x.jpg" alt="车路云一体化路网"></div>
+            <div><b>车路云一体化</b><span>6 个路口 · 48 台路侧设备接入</span></div>
+          </div>
+          <div class="capRow">
+            <div class="ci"><img src="./login-agent.jpg" alt="AI 智能体知识网络"></div>
+            <div><b>AI 智能体平台</b><span>模型 · 知识库 · 工作流 · 多渠道发布</span></div>
+          </div>
+          <div class="capRow">
+            <div class="ci"><img src="./login-audit.jpg" alt="统一身份与数据审计"></div>
+            <div><b>统一身份与审计</b><span>单点登录 · 操作全量留痕</span></div>
           </div>
         </div>
-        <div class="field">
-          <label>密码 / PASSWORD</label>
-          <div class="ipt">
-            <svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
-            <input id="p" type="password" placeholder="请输入密码">
+      </div>
+      <div class="lgFoot"><b>北京陪诺科技有限公司</b> · 企业数字化转型解决方案<br>© 2023 PEINUO TECHNOLOGY</div>
+    </section>
+    <section class="lgLogin">
+      <div class="logcard" id="logcard">
+        <span class="tag"><i class="dot"></i>统一身份认证 · SINGLE SIGN-ON</span>
+        <h2>统一业务后台登录</h2>
+        <p class="hint">请输入企业账号，登录后进入系统选择</p>
+        <form id="logform" autocomplete="off">
+          <div class="field">
+            <label>用户名 / USERNAME</label>
+            <div class="ipt">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5S20 17 20 21"/></svg>
+              <input id="u" type="text" placeholder="请输入用户名" value="">
+            </div>
           </div>
-        </div>
-        <div class="logaux"><label><input type="checkbox" id="remember" checked> 记住账号</label><a id="forgot">忘记密码？</a></div>
-        <button class="btn-login" type="submit">登 录 统 一 后 台</button>
-        <div class="logerr" id="logerr"></div>
-      </form>
-      <div class="secnote"><span>安全提示</span>本系统仅限授权账号访问，登录行为将记录至审计日志。</div>
-      <div class="logfoot">统一业务后台管理系统 v1.0.7 · 服务支持：数字化交付中心<br>© 2023 北京陪诺科技有限公司</div>
-    </div>
+          <div class="field">
+            <label>密码 / PASSWORD</label>
+            <div class="ipt">
+              <svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+              <input id="p" type="password" placeholder="请输入密码">
+            </div>
+          </div>
+          <div class="logaux"><label><input type="checkbox" id="remember" checked> 记住账号</label><a id="forgot">忘记密码？</a></div>
+          <button class="btn-login" type="submit">登 录 统 一 后 台</button>
+          <div class="logerr" id="logerr"></div>
+        </form>
+        <div class="secnote"><span>安全提示</span>本系统仅限授权账号访问，登录行为将记录至审计日志。</div>
+        <div class="logmeta" style="margin-top:12px">上次登录 2026-12-27 21:40 · 北京市 · Chrome 131</div>
+        <div class="logfoot">统一业务后台管理系统 v1.0.7 · 服务支持：数字化交付中心</div>
+      </div>
+    </section>
   </div>
 </div>
 
@@ -2400,6 +2404,7 @@ function agRoute(){
   const cr=$('#agCrumb'); if(cr) cr.textContent=AGVIEW[v];
   clearCharts();
   ({workbench:vWorkbench,config:vConfig,knowledge:vKnowledge,workflow:vWorkflow,plugins:vPlugins,publish:vPublish,analytics:vAnalytics,team:vTeam,account:vAccount}[v])();
+  const mn=document.querySelector('#agent main'); if(mn) mn.scrollTop=0;
 }
 window.addEventListener('hashchange',()=>{ if(!$('#agent').classList.contains('hidden')) agRoute(); });
 
