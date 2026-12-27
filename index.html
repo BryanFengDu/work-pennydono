@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>北京陪诺科技有限公司 统一业务后台管理系统</title>
+<title>统一业务后台管理系统 - 北京陪诺科技有限公司</title>
 <meta name="description" content="陪诺科技统一业务后台管理系统 —— 车路云一体化云控平台与 AI 智能体平台，统一身份认证、多系统单点进入。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23002FA7'/%3E%3Ctext x='32' y='45' font-family='Helvetica,Arial' font-size='37' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
 <meta name="theme-color" content="#F7F4EC">
@@ -655,7 +655,7 @@ table.tb td.mono{font-family:var(--mono);font-size:11.6px;color:#2A2E36}
       <div class="plogo">P</div>
       <div><div class="t1">车路云云控平台</div><div class="t2">V2X CLOUD CONTROL</div></div>
     </div>
-    <div class="crumbs"><span>陪诺科技 统一业务后台管理系统</span><span class="sep">/</span><span>车路云一体化云控平台</span><span class="sep">/</span><b id="crumb">运行总览</b></div>
+    <div class="crumbs"><span>统一业务后台管理系统</span><span class="sep">/</span><span>车路云一体化云控平台</span><span class="sep">/</span><b id="crumb">运行总览</b></div>
     <div class="topright">
       <span class="env"><i class="dot"></i>生产环境</span>
       <span class="clock" id="clock">--:--:--</span>
@@ -693,7 +693,7 @@ table.tb td.mono{font-family:var(--mono);font-size:11.6px;color:#2A2E36}
   <div class="phead">
     <div class="mk">
       <div class="plogo">P</div>
-      <div><div class="t1">北京陪诺科技有限公司 统一业务后台管理系统</div><div class="t2">PEINUO UNIFIED BUSINESS CONSOLE</div></div>
+      <div><div class="t1">北京陪诺科技有限公司·统一业务后台管理系统</div><div class="t2">PEINUO UNIFIED BUSINESS CONSOLE</div></div>
     </div>
     <div class="right">
       <span class="env"><i class="dot"></i>生产环境</span>
@@ -760,8 +760,8 @@ table.tb td.mono{font-family:var(--mono);font-size:11.6px;color:#2A2E36}
       </div>
 
       <div class="pfoot">
-        <span>© 2023 北京陪诺科技有限公司 · 统一业务后台管理系统</span>
-        <span>服务状态 正常<i class="sv"></i>v1.0.8<i class="sv"></i>统一身份认证 · 多租户隔离</span>
+        <span>© 2023 北京陪诺科技有限公司·统一业务后台管理系统</span>
+        <span>服务状态 正常｜v1.0.8｜统一身份认证·多租户隔离</span>
       </div>
     </div>
   </div>
@@ -774,7 +774,7 @@ table.tb td.mono{font-family:var(--mono);font-size:11.6px;color:#2A2E36}
       <div class="plogo" style="background:linear-gradient(160deg,rgba(0,47,167,0.46),rgba(0,47,167,0.115))">A</div>
       <div><div class="t1">AI 智能体平台</div><div class="t2">AGENT STUDIO</div></div>
     </div>
-    <div class="crumbs"><span>陪诺科技 统一业务后台管理系统</span><span class="sep">/</span><span>AI 智能体平台</span><span class="sep">/</span><b id="agCrumb">工作台</b></div>
+    <div class="crumbs"><span>统一业务后台管理系统</span><span class="sep">/</span><span>AI 智能体平台</span><span class="sep">/</span><b id="agCrumb">工作台</b></div>
     <div class="topright">
       <div class="spacesel" id="spaceSel">空间 · <b>个人空间</b></div>
       <button class="logout" id="agBack">系统选择</button>
@@ -1421,6 +1421,7 @@ function routeInit(){
   S.view=v;
   $$('.navi').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
   $('#crumb').textContent=CRUMB[v];
+  document.title=CRUMB[v]+' - 车路云一体化云控平台 - 北京陪诺科技有限公司';
   clearCharts(); S.draw=null;
   ({dash:viewDash,twin:viewTwin,devices:viewDevices,events:viewEvents,signal:viewSignal,analysis:viewAnalysis}[v])();
 }
@@ -2332,6 +2333,7 @@ function closeDlg(){const m=$('#mask'); if(m) m.remove();}
 /* ================= 门户：系统选择 ================= */
 function showPortal(){
   clearCharts(); S.draw=null;
+  document.title='统一业务后台管理系统 - 北京陪诺科技有限公司';
   $('#login').classList.add('hidden');
   $('#app').classList.add('hidden');
   $('#agent').classList.add('hidden');
@@ -2346,6 +2348,7 @@ function portalClock(){
 setInterval(()=>{ if(!$('#portal').classList.contains('hidden')) portalClock(); },1000);
 
 function enterCloud(){
+  document.title='运行总览 - 车路云一体化云控平台 - 北京陪诺科技有限公司';
   $('#portal').classList.add('hidden');
   $('#agent').classList.add('hidden');
   $('#app').classList.remove('hidden');
@@ -2370,6 +2373,7 @@ function doLogout(){
   $('#agent').classList.add('hidden');
   $('#portal').classList.add('hidden');
   $('#login').classList.remove('hidden');
+  document.title='统一业务后台管理系统 - 北京陪诺科技有限公司';
   $('#u').value=''; $('#p').value='';
   location.hash='';
 }
@@ -2404,6 +2408,7 @@ function agRoute(){
   const cr=$('#agCrumb'); if(cr) cr.textContent=AGVIEW[v];
   clearCharts();
   ({workbench:vWorkbench,config:vConfig,knowledge:vKnowledge,workflow:vWorkflow,plugins:vPlugins,publish:vPublish,analytics:vAnalytics,team:vTeam,account:vAccount}[v])();
+  document.title=AGVIEW[v]+' - AI 智能体平台 - 北京陪诺科技有限公司';
   const mn=document.querySelector('#agent main'); if(mn) mn.scrollTop=0;
 }
 window.addEventListener('hashchange',()=>{ if(!$('#agent').classList.contains('hidden')) agRoute(); });
