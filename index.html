@@ -326,6 +326,8 @@ main.view{padding:22px 26px 64px;min-width:0}
 .twin-legend span{display:inline-flex;align-items:center;gap:5px}
 .twin-legend i{width:7px;height:7px;border-radius:50%;display:inline-block}
 .cams{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.cams6{grid-template-columns:repeat(6,minmax(0,1fr))}
+@media(max-width:1400px){.cams6{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .cam{border-radius:8px;overflow:hidden;border:1px solid var(--line2);background:#111;position:relative;aspect-ratio:16/10;min-height:92px}
 .cam svg{display:block;width:100%;height:100%}
 .cam .lbl{position:absolute;left:5px;top:4px;font-size:9.5px;color:#fff;font-family:var(--mono);letter-spacing:.02em;
@@ -372,7 +374,7 @@ main.view{padding:22px 26px 64px;min-width:0}
 
 @media(max-width:1180px){
   .dash-grid{grid-template-columns:minmax(0,1fr)}
-  .cams{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cams,.cams6{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:900px){
   #console{display:block}
@@ -644,7 +646,7 @@ main.view{padding:22px 26px 64px;min-width:0}
         </div>
       </div>
       <h1>陪诺科技<em>统一业务后台</em></h1>
-      <p class="lead">面向银行与产业客户的统一管理入口，承载车路云一体化云控平台、AI 智能体平台，并与通讯信息、舆情监控系统共用统一身份与审计体系。</p>
+      <p class="lead">面向智能制造与产业客户的统一管理入口，承载车路云一体化云控平台、AI 智能体平台，并与通讯信息、舆情监控系统共用统一身份与审计体系。</p>
       <div class="lg-caps">
         <div class="cap">
           <div class="cap-ic">
@@ -756,7 +758,7 @@ main.view{padding:22px 26px 64px;min-width:0}
         <button class="btn-login" type="submit">登录统一后台</button>
       </form>
       <div class="note"><b>安全提示</b>本系统仅限授权账号访问，登录行为将记录至审计日志。</div>
-      <div class="log-foot"><span id="lastLogin">上次登录 2026-12-27 21:40 · 北京市 · Chrome 131</span><span>v2.2.0</span></div>
+      <div class="log-foot"><span id="lastLogin">上次登录 2026-12-27 21:40 · 北京市 · Chrome 131</span><span>v2.3.0</span></div>
     </div>
   </div>
 </section>
@@ -783,7 +785,7 @@ main.view{padding:22px 26px 64px;min-width:0}
   <div class="p-body">
     <span class="p-eyebrow"><span class="dot"></span>Select System · 系统选择</span>
     <h1>选择要进入的业务系统</h1>
-    <p class="p-lead">车路云一体化云控平台与 AI 智能体平台运行中；通讯信息与舆情监控平台已发布上线，访问权限按业务域分别开通。</p>
+    <p class="p-lead">车路云一体化云控平台与 AI 智能体平台运行中；通讯信息与舆情监控平台已交付上线，访问权限按业务域分别开通。</p>
     <div class="sys-grid">
       <div class="sys live" data-sys="cloud">
         <div class="sys-top">
@@ -809,7 +811,7 @@ main.view{padding:22px 26px 64px;min-width:0}
         <div class="sys-top">
           <div class="sys-ic gray"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6.5h16v11H4z"/><path d="M4 11h16"/><path d="M8.5 15h4"/></svg></div>
           <div><h3>通讯信息管理平台</h3><div class="en">Messaging Console</div></div>
-          <span class="pill">已发布</span>
+          <span class="pill">已交付</span>
         </div>
         <p class="desc">短信、邮件、企业微信与钉钉的模板管理、批量下发、到达回执与通道质量监控。</p>
         <div class="sys-tags"><span class="tag">模板管理</span><span class="tag">批量下发</span><span class="tag">到达回执</span></div>
@@ -819,7 +821,7 @@ main.view{padding:22px 26px 64px;min-width:0}
         <div class="sys-top">
           <div class="sys-ic gray"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 18V9M9 18V5M14 18v-6M19 18v-9"/></svg></div>
           <div><h3>舆情监控管理平台</h3><div class="en">Public Opinion Monitor</div></div>
-          <span class="pill">已发布</span>
+          <span class="pill">已交付</span>
         </div>
         <p class="desc">全网信源采集、情感与主题聚类、预警推送、事件溯源与处置流程跟踪。</p>
         <div class="sys-tags"><span class="tag">信源采集</span><span class="tag">情感分析</span><span class="tag">预警推送</span></div>
@@ -876,7 +878,9 @@ const USERS = {
   dufeng:{pw:'dufeng', name:'杜峰', role:'平台管理员', dept:'数字化交付中心', av:'杜'},
   chendi:{pw:'chendi', name:'陈迪', role:'开发者', dept:'产品研发部', av:'陈'},
   houli:{pw:'houli', name:'侯力', role:'运营', dept:'平台运营部', av:'侯'},
-  yinlu:{pw:'yinlu', name:'尹路', role:'观察者', dept:'财务与风控部', av:'尹'}
+  yinlu:{pw:'yinlu', name:'尹路', role:'观察者', dept:'平台治理与质量部', av:'尹'},
+  wuxuan:{pw:'wuxuan', name:'武璇', role:'开发者', dept:'交付实施部', av:'武'},
+  zhangmengli:{pw:'zhangmengli', name:'张萌立', role:'运营', dept:'客户成功部', av:'张'}
 };
 const STATE = { user:'dufeng', sys:null, view:null, charts:[], raf:0, cur:null };
 
@@ -1011,7 +1015,7 @@ function setCity(k, silent){
 }
 function kpiSeq(v, n){ const a=[]; for(let i=0;i<(n||7);i++){ a.push(+(v*(0.94+0.02*i)).toFixed(2)); } return a; }
 
-/* 20 类可配置、可发布的智能体业务模式 */
+/* 36 类可配置、可发布的智能体业务模式 */
 const TYPES = [
   {k:'kefu',n:'客服机器人',en:'Customer Service Bot',cat:'服务',m:'Qwen2.5-72B',c:'b1',x:'客',
    d:'基于售后与产品知识库回答常见问题，支持引用来源与转人工。',
@@ -1054,7 +1058,7 @@ const TYPES = [
    w:'用一句话描述你想看的数据，我生成查询与结论。',
    q:['近 7 日调用趋势','哪个渠道成本最高？','按部门拆一下用量']},
   {k:'presales',n:'售前方案助手',en:'Pre-sales Copilot',cat:'销售',m:'Qwen2.5-72B',c:'b3',x:'售',
-   d:'面向银行客户的方案与报价答疑，自动整理方案要点与落地说明。',
+   d:'面向制造与科技客户的方案与报价答疑，自动整理方案要点与落地说明。',
    tools:['知识库检索','方案模板生成'],kb:'售前资料库',
    w:'您好，我是陪诺售前方案助手。告诉我客户行业与关注点，我整理方案框架与报价口径。',
    q:['轻资产口径怎么表达？','技术凭证如何对应收入？','给我一版 3 分钟路演稿']},
@@ -1078,11 +1082,11 @@ const TYPES = [
    tools:['值班表查询','工单创建','消息推送'],kb:'派单规则库',
    w:'把事件描述发我，我判断等级并派给对应班组。',
    q:['视频流中断派给谁？','这条算几级事件？','超时未处理怎么升级？']},
-  {k:'finance',n:'财务对账助手',en:'Reconciliation',cat:'财务',m:'Qwen2.5-72B',c:'b2',x:'财',
-   d:'银行流水与业务单据比对，输出差异清单与原因分类。',
-   tools:['表格解析','差异比对'],kb:'对账规则库',
-   w:'上传流水与单据，我按规则比对并列出差异。',
-   q:['找出金额不一致的','差额原因怎么归类？','生成对账说明']},
+  {k:'supplyrec',n:'采购对账助手',en:'Procurement Recon',cat:'供应链',m:'Qwen2.5-72B',c:'b2',x:'采',
+   d:'采购单、到货单与结算单三方比对，输出差异清单与原因分类。',
+   tools:['表格解析','差异比对'],kb:'采购与结算规则库',
+   w:'上传采购单、到货单与结算单，我按规则比对并列出差异。',
+   q:['找出数量不一致的','差异原因怎么归类？','生成对账说明']},
   {k:'policy',n:'政策解读助手',en:'Policy Reader',cat:'合规',m:'DeepSeek-V3',c:'b3',x:'政',
    d:'政策条文检索与要点拆解，标注适用条件与申报节点。',
    tools:['法规检索','知识库检索'],kb:'政策法规库',
@@ -1103,20 +1107,100 @@ const TYPES = [
    tools:['代码检索','规范检查'],kb:'研发规范库',
    w:'把 diff 或文件贴给我，我按规范逐条评审。',
    q:['这段有安全问题吗？','按规范给建议','生成提交说明']},
-  {k:'risk',n:'风险预警助手',en:'Risk Alert',cat:'风控',m:'Qwen2.5-72B',c:'b1',x:'险',
-   d:'监控关键指标异常，输出预警等级与处置建议。',
-   tools:['指标查询','规则引擎','消息推送'],kb:'风控规则库',
-   w:'告诉我关注的指标，我设定阈值并生成预警。',
-   q:['设置逾期率阈值','哪些客户高风险','生成风险简报']},
+  {k:'project',n:'项目风险预警',en:'Project Alert',cat:'项目',m:'Qwen2.5-72B',c:'b1',x:'项',
+   d:'监控里程碑、资源与缺陷指标异常，输出预警等级与处置建议。',
+   tools:['指标查询','规则引擎','消息推送'],kb:'项目管理规则库',
+   w:'告诉我关注的项目指标，我设定阈值并生成预警。',
+   q:['设置延期预警阈值','哪些里程碑有风险','生成项目简报']},
   {k:'followup',n:'客户回访助手',en:'Follow-up Bot',cat:'运营',m:'Qwen2.5-32B',c:'b2',x:'访',
    d:'按客户分层生成回访话术，记录反馈并沉淀标签。',
    tools:['CRM 查询','短信/邮件'],kb:'回访话术库',
    w:'选择客户分层，我生成回访话术与记录模板。',
-   q:['给沉默客户发什么','记录这次反馈','按行业分组']}
+   q:['给沉默客户发什么','记录这次反馈','按行业分组']},
+  {k:'weekly',n:'项目周报助手',en:'Weekly Report',cat:'项目',m:'Qwen2.5-72B',c:'b3',x:'周',
+   d:'汇总任务系统与工单数据，生成项目周报、风险项与下周计划。',
+   tools:['任务查询','知识库检索','文档导出'],kb:'项目管理模板库',
+   w:'告诉我项目名称与本周时间范围，我按进度、风险、下周计划三段出周报。',
+   q:['生成本周项目周报','本周有哪些延期','下周计划怎么写']},
+  {k:'require',n:'需求评审助手',en:'Requirement Reviewer',cat:'研发',m:'DeepSeek-V3',c:'b2',x:'需',
+   d:'对需求文档做完整性、边界条件与验收标准检查，输出评审意见。',
+   tools:['文件解析','规范检查'],kb:'需求规范库',
+   w:'把需求文档或用户故事发我，我按完整性、边界、验收标准逐条给意见。',
+   q:['这份 PRD 缺什么','验收标准怎么写','帮我拆用户故事']},
+  {k:'testcase',n:'测试用例助手',en:'Test Case Gen',cat:'研发',m:'DeepSeek-V3',c:'b6',x:'测',
+   d:'根据需求与接口定义生成测试用例，覆盖正常、异常与边界分支。',
+   tools:['文件解析','用例生成'],kb:'测试规范库',
+   w:'给我需求或接口文档，我输出用例表（前置条件、步骤、预期）。',
+   q:['生成接口用例','补异常分支','用例怎么排优先级']},
+  {k:'apidoc',n:'接口文档助手',en:'API Doc Writer',cat:'研发',m:'Qwen2.5-32B',c:'b1',x:'接',
+   d:'从代码注释与请求样例生成接口文档，统一字段说明与错误码。',
+   tools:['代码检索','文档导出'],kb:'接口规范库',
+   w:'把接口代码或请求样例发我，我生成结构化接口文档。',
+   q:['生成 OpenAPI 描述','错误码怎么定','补字段说明']},
+  {k:'oncall',n:'值班交接助手',en:'On-call Handover',cat:'运维',m:'GLM-4-Flash',c:'b4',x:'值',
+   d:'汇总当班告警、处理动作与遗留问题，生成交接单与关注项。',
+   tools:['告警查询','工单查询'],kb:'值班规范库',
+   w:'把当班告警与处理记录给我，我输出交接单与遗留关注项。',
+   q:['生成交接单','哪些问题没闭环','下一班注意什么']},
+  {k:'security',n:'安全合规助手',en:'Security Compliance',cat:'合规',m:'Qwen2.5-72B',c:'b5',x:'安',
+   d:'按等保与内部安全基线核查配置项，输出整改清单与优先级。',
+   tools:['配置核查','知识库检索'],kb:'安全基线与等保库',
+   w:'把系统架构或配置项发我，我按基线逐条核查并给整改建议。',
+   q:['等保三级缺哪些项','弱口令怎么整改','日志留存要多久']},
+  {k:'patent',n:'专利检索助手',en:'Patent Search',cat:'法务',m:'Qwen2.5-72B',c:'b6',x:'专',
+   d:'按技术方案检索同族专利与在先技术，输出对比表与规避建议。',
+   tools:['专利检索','文件解析'],kb:'专利与标准库',
+   w:'描述技术方案要点，我检索在先专利并给对比结论。',
+   q:['这个方案有没有在先专利','帮我做权利要求对比','怎么写规避设计']},
+  {k:'competitor',n:'竞品分析助手',en:'Competitive Intel',cat:'市场',m:'DeepSeek-V3',c:'b2',x:'竞',
+   d:'抓取竞品公开资料，输出功能矩阵、定价对比与差异化机会。',
+   tools:['联网搜索','网页抓取','表格生成'],kb:'竞品资料库',
+   w:'告诉我竞品名称与对比维度，我输出功能矩阵与差异化建议。',
+   q:['对比三家功能矩阵','他们的定价策略','我们的差异点']},
+  {k:'success',n:'客户成功助手',en:'Customer Success',cat:'服务',m:'Qwen2.5-32B',c:'b3',x:'成',
+   d:'跟踪客户使用健康度，生成续约风险提示与运营动作建议。',
+   tools:['用量查询','CRM 查询','消息推送'],kb:'客户成功手册',
+   w:'给我客户名称或账号，我按活跃度、功能使用与工单情况评估健康度。',
+   q:['这个客户健康度如何','续约风险在哪','下一步做什么']},
+  {k:'supply',n:'供应链跟单助手',en:'Supply Tracker',cat:'供应链',m:'Qwen2.5-32B',c:'b4',x:'供',
+   d:'跟踪采购订单、到货与库存节点，输出延误预警与替代方案。',
+   tools:['订单查询','库存查询','消息推送'],kb:'供应商与物料库',
+   w:'给我订单号或物料型号，我查节点并提示延误风险。',
+   q:['这批货到哪了','哪些物料紧张','有没有替代型号']},
+  {k:'inspect',n:'设备巡检助手',en:'Inspection Copilot',cat:'运维',m:'Qwen2.5-72B',c:'b1',x:'巡',
+   d:'按巡检计划生成检查项清单，记录异常并沉淀设备档案。',
+   tools:['设备台账查询','工单创建'],kb:'巡检标准库',
+   w:'告诉我巡检对象与计划周期，我生成检查项与记录模板。',
+   q:['生成本周巡检清单','异常项怎么记录','巡检周期怎么定']},
+  {k:'label',n:'数据标注质检',en:'Label QA',cat:'研发',m:'Qwen2.5-32B',c:'b5',x:'标',
+   d:'按标注规范抽检样本，输出一致性评分与错误类型分布。',
+   tools:['样本抽检','规则校验'],kb:'标注规范库',
+   w:'上传标注样本与规范，我抽检一致性并列出错误类型。',
+   q:['抽检 100 条一致性','常见标注错误','怎么提升一致性']},
+  {k:'accept',n:'交付验收助手',en:'Delivery Acceptance',cat:'项目',m:'Qwen2.5-72B',c:'b6',x:'验',
+   d:'对照合同范围与验收标准逐项核对，生成验收清单与遗留问题。',
+   tools:['文件解析','知识库检索','文档导出'],kb:'交付验收规范库',
+   w:'把合同范围与验收标准发我，我逐项核对并生成验收清单。',
+   q:['生成验收清单','哪些项未达标','遗留问题怎么闭环']},
+  {k:'translate',n:'技术文档翻译',en:'Tech Translator',cat:'效率',m:'GLM-4-Plus',c:'b2',x:'译',
+   d:'按术语表翻译技术文档，保持术语一致与句式规范。',
+   tools:['术语表匹配','文档导出'],kb:'术语与风格库',
+   w:'把技术文档发我，按术语表翻译并保持格式一致。',
+   q:['翻译这份接口文档','术语表怎么维护','中英对照输出']},
+  {k:'roadmap',n:'产品路线图助手',en:'Roadmap Planner',cat:'产品',m:'DeepSeek-V3',c:'b3',x:'路',
+   d:'结合需求池与资源排布版本路线，输出里程碑与依赖关系。',
+   tools:['需求池查询','资源查询'],kb:'产品规划库',
+   w:'给我需求池与团队规模，我排一版季度路线图与里程碑。',
+   q:['排下季度路线','哪些依赖要前置','优先级怎么调']},
+  {k:'pmo',n:'里程碑跟踪助手',en:'Milestone Tracker',cat:'项目',m:'Qwen2.5-32B',c:'b4',x:'程',
+   d:'跟踪里程碑完成度与关键路径，输出偏差说明与纠偏建议。',
+   tools:['计划查询','工单查询'],kb:'里程碑模板库',
+   w:'给我项目计划，我按里程碑计算完成度与偏差。',
+   q:['当前完成度多少','关键路径有偏差吗','怎么纠偏']}
 ];
 const TYPE_MAP = {}; TYPES.forEach(t=>TYPE_MAP[t.k]=t);
 
-/* 智能体实例状态（本地持久化，保证演示可连续操作） */
+/* 智能体实例状态（本地持久化，保证操作连续） */
 const AG_KEY='pn_agents_v2';
 function seedAgents(){
   const mk=(k,st,sess,ver,ch,when)=>{const t=TYPE_MAP[k];return {id:'ag_'+k,type:k,name:t.n,model:t.m,desc:t.d,
@@ -1153,7 +1237,7 @@ const KBDOCS = [
   ['PDF','2026 企业数字化转型解决方案（对外版）.pdf','42 页','128 段','已索引'],
   ['DOCX','陪诺科技产品与服务说明 v3.docx','18 页','64 段','已索引'],
   ['XLSX','车路云项目设备清单与报价.xlsx','8 表','96 段','已索引'],
-  ['PPTX','银行客户汇报材料（2026Q4）.pptx','26 页','58 段','已索引'],
+  ['PPTX','制造业客户汇报材料（2026Q4）.pptx','26 页','58 段','已索引'],
   ['MD','交付实施 SOP 与验收标准.md','—','32 段','已索引'],
   ['PDF','集成电路智能控制模组技术白皮书.pdf','16 页','48 段','索引中']
 ];
@@ -1170,7 +1254,9 @@ const MEMBERS = [
   ['杜峰','dufeng','数字化交付中心','平台管理员'],
   ['陈迪','chendi','产品研发部','开发者'],
   ['侯力','houli','平台运营部','运营'],
-  ['尹路','yinlu','财务与风控部','观察者']
+  ['尹路','yinlu','平台治理与质量部','观察者']
+  ,['武璇','wuxuan','交付实施部','开发者']
+  ,['张萌立','zhangmengli','客户成功部','运营']
 ];
 const AUDIT = [
   ['14:41','杜峰','发布智能体「售前方案助手」至网页渠道','agent/publish'],
@@ -1281,10 +1367,17 @@ const NAV = {
     {sec:'云控运行'},
     {k:'dash', t:'运行总览', i:'grid'},
     {k:'twin', t:'数字孪生路口', i:'map'},
-    {k:'devices', t:'路侧设备', i:'chip', c:16},
+    {k:'video', t:'视频与识别', i:'eye'},
     {k:'events', t:'事件中心', i:'bell', c:8},
-    {sec:'信号与调度'},
+    {sec:'感知与设备'},
+    {k:'perception', t:'感知质量', i:'sparkle'},
+    {k:'devices', t:'路侧设备', i:'chip', c:16},
+    {k:'network', t:'通信网络', i:'link'},
+    {sec:'车辆与调度'},
+    {k:'vehicles', t:'车辆管理', i:'car'},
     {k:'signal', t:'信号配时', i:'clock'},
+    {k:'workorder', t:'运维工单', i:'layers'},
+    {sec:'运营'},
     {k:'analytics', t:'运营分析', i:'chart'}
   ],
   agent:[
@@ -1307,6 +1400,7 @@ const NAV = {
 const ICONS = {
   grid:'<rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/>',
   map:'<path d="M9 4.5L3.5 7v12.5L9 17l6 2.5 5.5-2.5V4.5L15 7 9 4.5z"/><path d="M9 4.5v12.5M15 7v12.5"/>',
+  car:'<path d="M4.5 15.5h15v-3.2l-2-4.2H6.5l-2 4.2v3.2z"/><path d="M4.5 15.5v2.5M19.5 15.5v2.5M7.5 12h9"/><circle cx="7.8" cy="13.4" r=".9"/><circle cx="16.2" cy="13.4" r=".9"/>',
   chip:'<rect x="6.5" y="6.5" width="11" height="11" rx="2.4"/><path d="M10 3v3M14 3v3M10 18v3M14 18v3M3 10h3M3 14h3M18 10h3M18 14h3"/>',
   bell:'<path d="M18 15.5V11a6 6 0 1 0-12 0v4.5L4.5 18h15L18 15.5z"/><path d="M10 20.5h4"/>',
   clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
@@ -1586,6 +1680,201 @@ function cloudSignal(){
   </div>
   <div class="card" style="margin-top:14px"><div class="card-h"><h3>近 24 小时平均延误</h3><span class="hint">秒</span></div><div class="chart" id="chSignalDelay"></div></div>`;
 }
+function cloudVideo(){
+  const cams = INTRS.map((it,i)=>({n:it.n, code:it.code, cnt:26+((i*17+CITY.k.length*5)%42)}));
+  const recs = [
+    ['14:52',INTRS[0].n,'车辆计数','乘用车 218 / 货车 34','96.8%','已归档'],
+    ['14:47',INTRS[1].n,'违停识别','东进口第 2 车道 停留 186s','94.2%','已派单'],
+    ['14:39',INTRS[2].n,'行人闯入','南侧人行横道 1 人','93.5%','已联动'],
+    ['14:31',INTRS[3].n,'逆行识别','西进口 冀F·6K2xx','97.1%','待复核'],
+    ['14:24',INTRS[4].n,'拥堵检测','排队长度 168m · 持续 4 分钟','95.6%','已归档'],
+    ['14:16',INTRS[5].n,'抛洒物','北进口 异物 0.4m²','91.8%','已派单'],
+    ['14:08',INTRS[0].n,'车辆计数','乘用车 241 / 货车 29','96.4%','已归档'],
+    ['13:57',INTRS[1].n,'事故检测','两车轻微剐蹭 · 已通知交警','92.7%','已闭环']
+  ];
+  return `
+  <div class="pagehead"><div><h1>视频与识别<small>Video &amp; AI Recognition</small></h1><p>${CITY.n} · ${cams.length * 8} 路视频接入 · ${cams.length * 8} 路在线 · 识别模型 4 个版本运行中</p></div>
+    <div class="ph-actions"><button class="btn sm">${ico('expand')}全屏巡视</button><button class="btn sm">${ico('refresh')}刷新画面</button><button class="btn sm pri">${ico('plus')}接入通道</button></div></div>
+  <div class="stat4" style="margin-bottom:14px">
+    <div class="box"><b>${cams.length * 8}</b><span>视频通道</span></div>
+    <div class="box"><b>96.4%</b><span>识别准确率</span></div>
+    <div class="box"><b>214</b><span>今日识别事件</span></div>
+    <div class="box"><b>182ms</b><span>端到端时延</span></div>
+  </div>
+  <div class="card" style="margin-bottom:14px">
+    <div class="card-h"><h3>实时画面 · AI 目标框</h3><span class="hint">1080P · H.264 · 抽帧 5fps 送检</span></div>
+    <div class="cams cams6">${cams.map(c=>`
+      <div class="cam">
+        <div class="lbl">${c.code}</div><div class="rec">REC</div>
+        <svg viewBox="0 0 160 100" preserveAspectRatio="none">
+          <rect width="160" height="100" fill="#222832"/>
+          <path d="M0 62 L160 50 L160 100 L0 100 Z" fill="#2c343f"/>
+          <path d="M0 62 L160 50" stroke="#3b4552" stroke-width="1"/>
+          <path d="M52 62 L44 100 M96 58 L104 100" stroke="#414b58" stroke-width="1"/>
+          <path d="M0 78 L160 68 M0 90 L160 82" stroke="#4a5563" stroke-width="1" stroke-dasharray="7 6" opacity=".55"/>
+          <rect x="30" y="63" width="30" height="14" rx="2.5" fill="#5d6877"/>
+          <rect x="100" y="52" width="24" height="11" rx="2" fill="#5d6877"/>
+          <rect x="118" y="64" width="20" height="10" rx="2" fill="#697482"/>
+          <rect x="30" y="63" width="30" height="14" rx="2.5" fill="none" stroke="#7fd8b0" stroke-width="1.2"/>
+          <rect x="100" y="52" width="24" height="11" rx="2" fill="none" stroke="#7fd8b0" stroke-width="1.2"/>
+        </svg>
+        <div class="ft"><span>${c.cnt} 目标</span><span>25fps</span></div>
+      </div>`).join('')}
+    </div>
+  </div>
+  <div class="split" style="gap:14px">
+    <div class="card">
+      <div class="card-h"><h3>识别事件流水</h3><span class="hint">今日 214 条 · 展示 8 条</span></div>
+      <div class="tbl-wrap"><table class="tb"><thead><tr><th>时间</th><th>路口</th><th>识别类型</th><th>识别结果</th><th>置信度</th><th>处置</th></tr></thead><tbody>
+        ${recs.map(r=>`<tr><td class="mono">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td style="color:#5a6472">${r[3]}</td>
+          <td class="num">${r[4]}</td><td><span class="pill ${r[5]==='待复核'?'warn':r[5]==='已满'?'bad':r[5]==='已派单'?'warn':'ok'}">${r[5]}</span></td></tr>`).join('')}
+      </tbody></table></div>
+    </div>
+    <div class="col-r">
+      <div class="card"><div class="card-h"><h3>识别类型分布</h3><span class="hint">今日</span></div><div class="chart sm" id="chVidType"></div></div>
+      <div class="card"><div class="card-h"><h3>模型运行状态</h3><span class="hint">推理节点 3 台</span></div>
+        <div class="mini-row"><span>目标检测 v4.2</span><b style="color:#1f8a5f">正常 · 42ms</b></div>
+        <div class="mini-row"><span>车牌识别 v2.8</span><b style="color:#1f8a5f">正常 · 38ms</b></div>
+        <div class="mini-row"><span>事件检测 v3.5</span><b style="color:#1f8a5f">正常 · 57ms</b></div>
+        <div class="mini-row"><span>排队长度估计 v1.9</span><b style="color:#b4761a">灰度 · 62ms</b></div>
+      </div>
+    </div>
+  </div>`;
+}
+function cloudPerception(){
+  const rows = INTRS.map((it,i)=>{
+    const acc=(97.4-((i*7+CITY.k.length)%23)/10).toFixed(1);
+    const lat=76+((i*11)%18), dev=((i*3)%5)/10+0.1;
+    return [it.n, 'CAM 2 / RAD 2 / LID 1', acc+'%', lat+'ms', dev.toFixed(1)+'°', (i===3?'需校准':'正常')];
+  });
+  return `
+  <div class="pagehead"><div><h1>感知质量<small>Perception Quality</small></h1><p>${CITY.n} · 雷视融合 ${INTRS.length} 个路口 · 标定周期 7 天 · 最近标定 12-27</p></div>
+    <div class="ph-actions"><button class="btn sm">${ico('download')}导出质量报告</button><button class="btn sm pri">${ico('refresh')}发起标定</button></div></div>
+  <div class="stat4" style="margin-bottom:14px">
+    <div class="box"><b>97.2%</b><span>融合识别准确率</span></div>
+    <div class="box"><b>84ms</b><span>平均感知时延</span></div>
+    <div class="box"><b>0.6%</b><span>数据丢包率</span></div>
+    <div class="box"><b>0.3°</b><span>平均标定偏差</span></div>
+  </div>
+  <div class="split" style="gap:14px">
+    <div class="card">
+      <div class="card-h"><h3>路口感知明细</h3><span class="hint">按准确率排序</span></div>
+      <div class="tbl-wrap"><table class="tb"><thead><tr><th>路口</th><th>感知设备组合</th><th>识别准确率</th><th>感知时延</th><th>标定偏差</th><th>状态</th></tr></thead><tbody>
+        ${rows.map(r=>`<tr><td>${r[0]}</td><td style="color:#5a6472">${r[1]}</td><td><span class="bar" style="width:56px;display:inline-block;vertical-align:middle"><i style="width:${parseFloat(r[2])}%;background:${parseFloat(r[2])>96?'#1f8a5f':'#b4761a'}"></i></span> <span class="num">${r[2]}</span></td>
+          <td class="num">${r[3]}</td><td class="num">${r[4]}</td><td><span class="pill ${r[5]==='正常'?'ok':'warn'}">${r[5]}</span></td></tr>`).join('')}
+      </tbody></table></div>
+    </div>
+    <div class="col-r">
+      <div class="card"><div class="card-h"><h3>识别准确率趋势</h3><span class="hint">近 7 日</span></div><div class="chart sm" id="chPercTrend"></div></div>
+      <div class="card"><div class="card-h"><h3>路口感知时延</h3><span class="hint">毫秒</span></div><div class="chart sm" id="chPercLat"></div></div>
+    </div>
+  </div>`;
+}
+function cloudNetwork(){
+  const rows = INTRS.map((it,i)=>{
+    const rs='RSU-'+it.code, mec='MEC-'+it.code, sig=-(62+((i*5)%9)), lat=28+((i*4)%11), loss=(0.2+((i*3)%7)/10).toFixed(1);
+    return [rs, mec, '5.9GHz', sig+'dBm', lat+'ms', loss+'%', (86+((i*13)%22))+' 万条'];
+  });
+  return `
+  <div class="pagehead"><div><h1>通信网络<small>V2X Network</small></h1><p>${CITY.n} · ${INTRS.length} 条 RSU-MEC 链路 · 5.9GHz 专网 · 心跳 5s</p></div>
+    <div class="ph-actions"><button class="btn sm">${ico('download')}链路测速</button><button class="btn sm pri">${ico('refresh')}重启通信单元</button></div></div>
+  <div class="stat4" style="margin-bottom:14px">
+    <div class="box"><b>${INTRS.length}</b><span>RSU 链路在线</span></div>
+    <div class="box"><b>36ms</b><span>平均往返时延</span></div>
+    <div class="box"><b>0.4%</b><span>消息丢包率</span></div>
+    <div class="box"><b>486 万</b><span>今日 V2X 消息</span></div>
+  </div>
+  <div class="split" style="gap:14px">
+    <div class="card">
+      <div class="card-h"><h3>链路状态</h3><span class="hint">实时采样</span></div>
+      <div class="tbl-wrap"><table class="tb"><thead><tr><th>RSU</th><th>上联节点</th><th>频段</th><th>信号强度</th><th>时延</th><th>丢包</th><th>今日消息</th></tr></thead><tbody>
+        ${rows.map(r=>`<tr><td class="mono">${r[0]}</td><td class="mono" style="color:#5a6472">${r[1]}</td><td>${r[2]}</td><td class="num">${r[3]}</td>
+          <td class="num">${r[4]}</td><td class="num">${r[5]}</td><td class="num">${r[6]}</td></tr>`).join('')}
+      </tbody></table></div>
+    </div>
+    <div class="col-r">
+      <div class="card"><div class="card-h"><h3>V2X 消息量</h3><span class="hint">近 12 小时 · 万条</span></div><div class="chart sm" id="chNetMsg"></div></div>
+      <div class="card"><div class="card-h"><h3>消息类型分布</h3><span class="hint">今日</span></div><div class="chart sm" id="chNetType"></div></div>
+    </div>
+  </div>`;
+}
+function cloudVehicles(){
+  const pref=['冀F','冀F','冀A','冀B','冀F','冀E','冀T','冀R'];
+  const kinds=['乘用车','公交','货运','网约车','乘用车','乘用车','货运','乘用车'];
+  const rows = Array.from({length:10},(_,i)=>{
+    const it=INTRS[i%INTRS.length];
+    const plate=pref[i%pref.length]+'·'+['D2F18','6K2H9','A7P31','C5M62','F8L07','9Q4T2','B3X86','K1S54','H6Y29','L0Z73'][i];
+    return [plate, kinds[i%kinds.length], i%3===0?'OBU':'OBU + RSU', it.n, i%7===3?'离线':i%5===2?'低速':'在线', ['刚刚','1 分钟前','2 分钟前','6 分钟前','刚刚','3 分钟前','12 分钟前','刚刚','4 分钟前','2 分钟前'][i]];
+  });
+  return `
+  <div class="pagehead"><div><h1>车辆管理<small>Vehicle Registry</small></h1><p>${CITY.n} · 在线 ${KP.veh.toLocaleString()} 辆 · 今日接入 ${(KP.veh*3+412).toLocaleString()} 辆次 · 数据来源 OBU / RSU</p></div>
+    <div class="ph-actions"><button class="btn sm">${ico('download')}导出台账</button><button class="btn sm pri">${ico('plus')}登记车辆</button></div></div>
+  <div class="stat4" style="margin-bottom:14px">
+    <div class="box"><b>${KP.veh.toLocaleString()}</b><span>在线车辆</span></div>
+    <div class="box"><b>${(KP.veh*3+412).toLocaleString()}</b><span>今日接入车次</span></div>
+    <div class="box"><b>42.6%</b><span>新能源占比</span></div>
+    <div class="box"><b>3.6h</b><span>平均在线时长</span></div>
+  </div>
+  <div class="split" style="gap:14px">
+    <div class="card">
+      <div class="card-h"><h3>车辆台账</h3><span class="hint">共 ${KP.veh.toLocaleString()} 辆 · 展示 10 条</span></div>
+      <div class="tbl-wrap"><table class="tb"><thead><tr><th>车牌</th><th>车辆类型</th><th>接入方式</th><th>最近路口</th><th>状态</th><th>最后上报</th></tr></thead><tbody>
+        ${rows.map(r=>`<tr><td class="mono">${r[0]}</td><td>${r[1]}</td><td style="color:#5a6472">${r[2]}</td><td>${r[3]}</td>
+          <td><span class="pill ${r[4]==='在线'?'ok':r[4]==='离线'?'bad':'warn'}"><span class="dot"></span>${r[4]}</span></td><td style="color:#7b8494">${r[5]}</td></tr>`).join('')}
+      </tbody></table></div>
+    </div>
+    <div class="col-r">
+      <div class="card"><div class="card-h"><h3>车辆类型构成</h3><span class="hint">在线样本</span></div><div class="chart sm" id="chVehKinds"></div></div>
+      <div class="card"><div class="card-h"><h3>轨迹回放</h3><span class="hint">冀F·D2F18 · 14:20–14:52</span></div>
+        <div style="padding:12px;background:#fcfbf8;border-radius:8px">
+          <svg viewBox="0 0 320 120" style="width:100%;height:104px">
+            <rect width="320" height="120" fill="#fcfbf8"/>
+            <path d="M0 42 H320 M0 84 H320" stroke="#e6e2da" stroke-width="1"/>
+            <path d="M64 0 V120 M152 0 V120 M240 0 V120" stroke="#e6e2da" stroke-width="1"/>
+            <path d="M18 100 C70 96 86 52 140 48 S232 70 300 22" fill="none" stroke="#002fa7" stroke-width="1.6" stroke-dasharray="4 4"/>
+            <circle cx="18" cy="100" r="3.4" fill="#002fa7"/><circle cx="300" cy="22" r="3.4" fill="#002fa7"/>
+            <circle cx="18" cy="100" r="7" fill="none" stroke="#002fa7" stroke-width="1" opacity=".4"/>
+          </svg>
+          <div style="display:flex;justify-content:space-between;font-size:10.5px;color:#8a919c;margin-top:6px"><span>起点 朝阳北大街</span><span>终点 裕华东路</span></div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+function cloudWorkorder(){
+  const rows = [
+    ['WO-'+(20261228)+'-041','设备离线','RSU 心跳中断','运维一组','已修复','38 分钟'],
+    ['WO-20261228-040','画面异常','摄像机偏转','运维二组','处理中','21 分钟'],
+    ['WO-20261228-039','网络抖动','MEC 上联丢包','网络组','处理中','46 分钟'],
+    ['WO-20261228-038','标定偏差','雷达标定超差','运维一组','已修复','1 小时 12 分'],
+    ['WO-20261228-037','供电告警','机柜电压波动','运维三组','已修复','54 分钟'],
+    ['WO-20261228-036','识别误报','抛洒物模型误判','算法组','已归档','2 小时 05 分'],
+    ['WO-20261227-035','软件升级','信号机固件升级','运维二组','已闭环','1 小时 28 分'],
+    ['WO-20261227-034','环境异常','机柜温度 41℃','运维三组','已闭环','32 分钟']
+  ];
+  return `
+  <div class="pagehead"><div><h1>运维工单<small>Operations Tickets</small></h1><p>${CITY.n} · 今日 18 单 · 处理中 5 单 · 平均闭环 42 分钟</p></div>
+    <div class="ph-actions"><span class="pill warn"><span class="dot"></span>5 单处理中</span><button class="btn sm">${ico('download')}导出工单</button><button class="btn sm pri">${ico('plus')}新建工单</button></div></div>
+  <div class="stat4" style="margin-bottom:14px">
+    <div class="box"><b>18</b><span>今日工单</span></div>
+    <div class="box"><b>5</b><span>处理中</span></div>
+    <div class="box"><b>42min</b><span>平均闭环时长</span></div>
+    <div class="box"><b>91.2%</b><span>一次解决率</span></div>
+  </div>
+  <div class="split" style="gap:14px">
+    <div class="card">
+      <div class="card-h"><h3>工单流水</h3><span class="hint">近 48 小时</span></div>
+      <div class="tbl-wrap"><table class="tb"><thead><tr><th>工单号</th><th>类型</th><th>问题描述</th><th>责任班组</th><th>状态</th><th>处理时长</th></tr></thead><tbody>
+        ${rows.map(r=>`<tr><td class="mono">${r[0]}</td><td>${r[1]}</td><td style="color:#5a6472">${r[2]}</td><td>${r[3]}</td>
+          <td><span class="pill ${r[4]==='处理中'?'warn':'ok'}">${r[4]}</span></td><td class="num">${r[5]}</td></tr>`).join('')}
+      </tbody></table></div>
+    </div>
+    <div class="col-r">
+      <div class="card"><div class="card-h"><h3>工单量趋势</h3><span class="hint">近 7 日</span></div><div class="chart sm" id="chWo"></div></div>
+      <div class="card"><div class="card-h"><h3>班组处理时效</h3><span class="hint">分钟</span></div><div class="chart sm" id="chWoGrp"></div></div>
+    </div>
+  </div>`;
+}
 function cloudAnalytics(){
   return `
   <div class="ban paper">
@@ -1660,10 +1949,10 @@ function agentWorkbench(){
     <div>
       <span class="eyebrow"><span class="dot"></span>Agent Studio · 个人空间</span>
       <h2>从配置到发布，一条链路交付你自己的 AI 助手</h2>
-      <p>20 类业务模式可选，配置提示词、模型、知识与工具后即可预览、发布到多渠道，并在「已发布」里持续管理版本与渠道。</p>
+      <p>${TYPES.length} 类业务模式可选，配置提示词、模型、知识与工具后即可预览、发布到多渠道，并在「已发布」里持续管理版本与渠道。</p>
       <div class="btns">
         <button class="btn pri" data-act="new">${ico('plus')}创建智能体</button>
-        <button class="btn" data-act="tpl">${ico('layers')}20 类业务模式</button>
+        <button class="btn" data-act="tpl">${ico('layers')}${TYPES.length} 类业务模式</button>
         <button class="btn" data-go="published">${ico('rocket')}已发布管理</button>
       </div>
     </div>
@@ -1671,11 +1960,11 @@ function agentWorkbench(){
       <div><b>${st.total}</b><span>智能体总数</span></div>
       <div><b>${st.pub}</b><span>已发布</span></div>
       <div><b>${pnum(st.sessions)}</b><span>累计会话</span></div>
-      <div><b>${20}</b><span>可配置业务模式</span></div>
+      <div><b>${TYPES.length}</b><span>可配置业务模式</span></div>
     </div>
   </div>
   <div class="quick">
-    ${qtile('plus','','创建智能体','从 20 类模式起步','new')}
+    ${qtile('plus','','创建智能体','从 '+TYPES.length+' 类模式起步','new')}
     ${qtile('rocket','g','已发布管理','渠道 / 版本 / 下线','published')}
     ${qtile('book','','知识库','6 文档 · 426 段','knowledge')}
     ${qtile('flow','p','工作流','画布编排与调试','workflow')}
@@ -1686,12 +1975,12 @@ function agentWorkbench(){
     <div class="ph-actions"><button class="btn sm" data-act="tpl">${ico('layers')}业务模式</button>
       <button class="btn sm pri" data-act="new">${ico('plus')}创建智能体</button></div></div>
   <div class="ag-grid" id="agentGrid">${mine.map(agentCard).join('')}</div>
-  <div class="pagehead" style="margin-top:24px"><div><h1 style="font-size:16px">业务模式库</h1><p>20 类 · 选中即可创建，配置后发布</p></div>
-    <div class="ph-actions"><span class="tag">客服</span><span class="tag">销售</span><span class="tag">运维</span><span class="tag">法务</span><span class="tag">财务</span></div></div>
+  <div class="pagehead" style="margin-top:24px"><div><h1 style="font-size:16px">业务模式库</h1><p>${TYPES.length} 类 · 选中即可创建，配置后发布</p></div>
+    <div class="ph-actions"><span class="tag">客服</span><span class="tag">销售</span><span class="tag">运维</span><span class="tag">法务</span><span class="tag">供应链</span></div></div>
   <div class="tpl-grid" id="typeGrid">${TYPES.map(t=>typeCard(t, AGENTS.some(a=>a.type===t.k))).join('')}</div>
   <div class="pagehead" style="margin-top:22px"><div><h1 style="font-size:16px">最近会话</h1><p>来自网页与 API 渠道</p></div></div>
   <div class="card" style="padding:6px 16px"><div class="tbl-wrap"><table class="tb tb-wide"><thead><tr><th>时间</th><th>智能体</th><th>渠道</th><th>用户问题</th><th>Token</th><th>反馈</th></tr></thead><tbody>
-    ${[['14:41','售前方案助手','网页','银行信贷客户的方案如何做轻资产说明？','1,284','赞'],
+    ${[['14:41','售前方案助手','网页','智能制造客户的方案如何做技术架构说明？','1,284','赞'],
        ['14:36','报价管家','API','这套报价能不能拆成技术服务和硬件两条线？','962','赞'],
        ['14:28','设备运维助手','调试','RSU-0137-A 心跳抖动如何定位？','738','—'],
        ['14:15','园区导览助手','网页','下午三点到访，车停哪个区域？','412','赞'],
@@ -2297,10 +2586,10 @@ function agentAnalytics(){
 }
 function agentTeam(){
   return `
-  <div class="pagehead"><div><h1>团队与权限<small>Team</small></h1><p>数字化交付中心 · 4 名成员 · 3 个空间</p></div>
+  <div class="pagehead"><div><h1>团队与权限<small>Team</small></h1><p>数字化交付中心 · 6 名成员 · 3 个空间</p></div>
     <div class="ph-actions"><button class="btn sm">${ico('shield')}审计日志</button><button class="btn sm pri">${ico('plus')}邀请成员</button></div></div>
   <div class="stat4" style="margin-bottom:14px">
-    <div class="box"><b>4</b><span>成员</span></div><div class="box"><b>3</b><span>空间</span></div>
+    <div class="box"><b>6</b><span>成员</span></div><div class="box"><b>3</b><span>空间</span></div>
     <div class="box"><b>6</b><span>共享智能体</span></div><div class="box"><b>128</b><span>本月操作</span></div>
   </div>
   <div class="split">
@@ -2314,7 +2603,7 @@ function agentTeam(){
     <div class="col-r">
       <div class="card"><div class="card-h"><h3>空间</h3><span class="hint">3 个</span></div>
         <div class="mini-list">
-          ${[['个人空间','杜峰 · 6 个智能体 · 私有',''],['数字化交付中心','4 名成员 · 共享 6 个智能体','g'],['银行客户项目组','2 名成员 · 共享 3 个智能体','o']].map(r=>`
+          ${[['个人空间','杜峰 · 6 个智能体 · 私有',''],['数字化交付中心','6 名成员 · 共享 6 个智能体','g'],['智能制造项目组','2 名成员 · 共享 3 个智能体','o']].map(r=>`
             <div class="mini-row"><div class="ic ${r[2]}">${ico('layers',12)}</div>
               <div class="tx"><b>${r[0]}</b><span>${r[1]}</span></div></div>`).join('')}
         </div>
@@ -2377,9 +2666,9 @@ function agentAccount(){
 }
 
 /* ===================== 路由 ===================== */
-const CLOUD_TITLE = {dash:'运行总览',twin:'数字孪生路口',devices:'路侧设备',events:'事件中心',signal:'信号配时',analytics:'运营分析'};
+const CLOUD_TITLE = {dash:'运行总览',twin:'数字孪生路口',video:'视频与识别',events:'事件中心',perception:'感知质量',devices:'路侧设备',network:'通信网络',vehicles:'车辆管理',signal:'信号配时',workorder:'运维工单',analytics:'运营分析'};
 const AGENT_TITLE = {workbench:'工作台',config:'智能体配置',knowledge:'知识库',workflow:'工作流',plugins:'插件与工具',models:'模型服务',published:'已发布',analytics:'数据看板',billing:'账户与充值',team:'团队与权限',account:'个人中心'};
-const CLOUD_RENDER = {dash:cloudDash,twin:cloudTwin,devices:cloudDevices,events:cloudEvents,signal:cloudSignal,analytics:cloudAnalytics};
+const CLOUD_RENDER = {dash:cloudDash,twin:cloudTwin,video:cloudVideo,events:cloudEvents,perception:cloudPerception,devices:cloudDevices,network:cloudNetwork,vehicles:cloudVehicles,signal:cloudSignal,workorder:cloudWorkorder,analytics:cloudAnalytics};
 const AGENT_RENDER = {workbench:agentWorkbench,config:agentConfig,knowledge:agentKnowledge,workflow:agentWorkflow,plugins:agentPlugins,models:agentModels,published:agentPublished,analytics:agentAnalytics,billing:agentBilling,team:agentTeam,account:agentAccount};
 
 function goCloud(k){
@@ -2582,18 +2871,18 @@ function openPublish(id){
 function replyFor(q,a){
   a=a||AGENTS[0]||{name:'智能体',desc:''};
   const n=a.name;
-  if(/轻资产|资金|杠杆/.test(q)) return '建议按「资金用途—撬动方式—回报口径」三段说明：软件与技术服务收入不占用库存、不垫资；硬件按订单采购，不囤货不压款；本金主要投向研发与交付团队，用于放大项目承接能力。';
+  if(/轻资产|资金|杠杆/.test(q)) return '建议按「投入用途—放大方式—回报口径」三段说明：软件与技术服务收入不占用库存、不垫资；硬件按订单采购，不囤货不压款；资金主要投向研发与交付团队，用于放大项目承接能力。';
   if(/技术凭证|专利|软著|收入/.test(q)) return '技术主营可拆为软件开发、软著授权、专利许可与技术服务四类，均有交付合同与验收单支撑；硬件贸易单独列示，避免与技术收入混同。';
   if(/报价|折扣|价格|拆/.test(q)) return '常规做法是拆成两条线报价：技术服务按人天与里程碑计价，硬件按型号与数量单独列；折扣超过 15% 需走事业部审批，报价单会自动标注审批路径。';
   if(/发票|开票/.test(q)) return '发票可在订单详情页提交申请，增值税专用发票需提供纳税人识别号与开户行信息，一般在 3 个工作日内开具并推送电子票。';
   if(/心跳|离线|告警|设备|排查/.test(q)) return '建议按「链路—供电—配置」三步定位：先看交换机端口与光模块收发光，再核对设备供电与防雷接地，最后比对配置版本与心跳周期。若 15 分钟内未恢复，工单自动升级至二级值班。';
-  if(/知识产权|条款|风险|合同/.test(q)) return '知识产权归属建议改为「乙方交付成果的著作权归甲方，乙方保留通用组件与底层技术的复用权」，同时补充保密期限与违约救济条款，避免权属与后续复用冲突。';
+  if(/知识产权|条款|合同|履约/.test(q)) return '知识产权归属建议改为「乙方交付成果的著作权归甲方，乙方保留通用组件与底层技术的复用权」，同时补充保密期限与违约救济条款，避免权属与后续复用冲突。';
   if(/简历|面试|匹配/.test(q)) return '按「硬性条件 / 项目深度 / 稳定性」三维打分：硬性条件不符直接归入待定；项目深度看是否有端到端负责经验；稳定性关注近两段任职时长与变动原因。可先出 5 个结构化问题。';
   if(/舆情|负面|监控|关键词/.test(q)) return '当前口径下负面线索主要集中在交付时效与服务响应两类，情感占比约 18%。建议按「事实澄清—客户沟通—内容沉淀」处置，并在 24 小时内回复首条高传播内容。';
   if(/待办|总结|纪要|邮件/.test(q)) return '已按「结论 / 待办 / 责任人 / 时间」整理：3 项结论、5 条待办，其中 2 条需本周内闭环。需要我导出为邮件正文或待办清单吗？';
   if(/数据|趋势|用量|成本/.test(q)) return '近 7 日调用量环比上升 12.4%，成本主要集中在长文本问答（占 61%）。建议对高频问题做答案缓存，并把摘要类请求切到轻量模型，预计可降本 20% 左右。';
   if(/在哪|路线|停车|会议室|导览/.test(q)) return '展厅在 B1 层东侧，从大堂前台右转乘扶梯即到；三层 301 会议室今日 15:00 后空闲，可现场预约；访客车位在 P2 区 B 排，报公司名即可进入。';
-  return `我是「${n}」，${a.desc||'可以按你的场景给出结论与依据'}。请补充具体场景或资料，我按「结论先行＋分点依据」的方式回复；涉及金额、承诺与合规口径时会提示人工复核。`;
+  return `我是「${n}」，${a.desc||'可以按你的场景给出结论与依据'}。请补充具体场景或资料，我按「结论先行＋分点依据」的方式回复；涉及承诺与合规口径时会提示人工复核。`;
 }
 function openPreview(id){
   const a=AGENTS.find(x=>x.id===id)||AGENTS[0]; if(!a) return;
@@ -2764,6 +3053,31 @@ function initCloudCharts(k){
   if(k==='signal'){
     chart($('#chSignalDelay'),{type:'line',labels:Array.from({length:12},(_,i)=>(i*2)+':00'),
       series:[{data:[38,31,28,26,30,36,37,33,35,41,43,39],color:'#002fa7',area:true,dots:true}],zero:false});
+  }
+  if(k==='video'){
+    chart($('#chVidType'),{type:'donut',donut:[
+      {name:'车辆计数',value:96},{name:'违停识别',value:42},{name:'拥堵检测',value:31},{name:'行人/逆行',value:24},{name:'其他',value:21}]});
+  }
+  if(k==='perception'){
+    chart($('#chPercTrend'),{type:'line',labels:['12-22','12-23','12-24','12-25','12-26','12-27','12-28'],
+      series:[{data:[96.4,96.6,96.9,97.0,96.8,97.1,97.2],color:'#002fa7',area:true,dots:true}],zero:false});
+    chart($('#chPercLat'),{type:'bar',labels:INTRS.map(i=>i.code),series:[{data:[78,92,81,104,86,95],color:'#002fa7'}]});
+  }
+  if(k==='network'){
+    chart($('#chNetMsg'),{type:'line',labels:['02','04','06','08','10','12','14'],
+      series:[{data:[18.2,14.6,26.4,48.9,52.3,44.6,38.9],color:'#002fa7',area:true,dots:true}],zero:true});
+    chart($('#chNetType'),{type:'donut',donut:[
+      {name:'BSM 车辆状态',value:268},{name:'SPAT 信号相位',value:96},{name:'MAP 地图数据',value:64},{name:'RSI 路侧信息',value:38},{name:'其他',value:20}]});
+  }
+  if(k==='vehicles'){
+    chart($('#chVehKinds'),{type:'donut',donut:[
+      {name:'乘用车',value:842},{name:'网约车',value:186},{name:'货运',value:132},{name:'公交',value:78},{name:'其他',value:43}]});
+  }
+  if(k==='workorder'){
+    chart($('#chWo'),{type:'bar',labels:['12-22','12-23','12-24','12-25','12-26','12-27','12-28'],
+      series:[{data:[12,9,14,11,16,13,18],color:'#002fa7'}]});
+    chart($('#chWoGrp'),{type:'hbar',labels:['运维一组','运维二组','运维三组','网络组','算法组'],
+      series:[{data:[34,48,41,26,63],color:'#002fa7'}]});
   }
   if(k==='analytics'){
     chart($('#chFlow'),{type:'bar',labels:['12-22','12-23','12-24','12-25','12-26','12-27','12-28'],
