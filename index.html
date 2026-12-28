@@ -819,7 +819,7 @@ main.view{padding:22px 26px 64px;min-width:0}
         <button class="btn-login" type="submit">登录统一后台</button>
       </form>
       <div class="note"><b>安全提示</b>本系统仅限授权账号访问，登录行为将记录至审计日志。</div>
-      <div class="log-foot"><span id="lastLogin">上次登录 2026-12-27 21:40 · 北京市 · Chrome 131</span><span>v2.4.0</span></div>
+      <div class="log-foot"><span id="lastLogin">上次登录 2026-12-27 21:40 · 北京市 · Chrome 131</span><span>v2.5.0</span></div>
     </div>
   </div>
 </section>
@@ -1122,7 +1122,7 @@ const TYPES = [
    d:'条款检索与风险提示，输出要点清单与替换措辞。',
    tools:['知识库检索','模板比对'],kb:'合同模板与法规库',
    w:'把合同文本或条款发给我，我会标出风险点并给替换措辞。',
-   q:['知识产权归属怎么改？','付款节点有风险吗？','给我一版保密条款']},
+   q:['验收标准怎么写？','付款节点有风险吗？','给我一版保密条款']},
   {k:'recruit',n:'招聘筛选助手',en:'Recruiting Screener',cat:'人力',m:'Qwen2.5-32B',c:'b6',x:'招',
    d:'简历要点抽取、岗位匹配打分与结构化面试问题生成。',
    tools:['文件解析','岗位画像匹配'],kb:'岗位说明书库',
@@ -1142,7 +1142,7 @@ const TYPES = [
    d:'面向制造与科技客户的方案与报价答疑，自动整理方案要点与落地说明。',
    tools:['知识库检索','方案模板生成'],kb:'售前资料库',
    w:'您好，我是陪诺售前方案助手。告诉我客户行业与关注点，我整理方案框架与报价口径。',
-   q:['轻资产口径怎么表达？','技术凭证如何对应收入？','给我一版 3 分钟路演稿']},
+   q:['交付周期一般多久？','设备接口怎么对接？','给我一版客户汇报提纲']},
   {k:'ops',n:'设备运维助手',en:'Device Ops',cat:'运维',m:'Qwen2.5-72B',c:'b4',x:'运',
    d:'路侧设备告警归因、巡检清单生成与工单派发建议。',
    tools:['设备台账查询','工单创建','知识库检索'],kb:'设备手册库',
@@ -2243,7 +2243,7 @@ function agentWorkbench(){
        ['14:36','报价管家','API','这套报价能不能拆成技术服务和硬件两条线？','962','赞'],
        ['14:28','设备运维助手','调试','RSU-0137-A 心跳抖动如何定位？','738','—'],
        ['14:15','园区导览助手','网页','下午三点到访，车停哪个区域？','412','赞'],
-       ['13:58','合同审阅助手','网页','知识产权归属条款有哪些风险点？','1,106','踩']].map(r=>`
+       ['13:58','合同审阅助手','网页','验收条款的判定口径怎么写？','1,106','踩']].map(r=>`
       <tr><td class="num" style="color:#98a1ad">${r[0]}</td><td>${r[1]}</td><td><span class="pill">${r[2]}</span></td>
       <td style="max-width:320px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${r[3]}</td>
       <td class="num">${r[4]}</td><td style="color:${r[5]==='赞'?'#1f8a5f':r[5]==='踩'?'#bf3b34':'#98a1ad'}">${r[5]}</td></tr>`).join('')}
@@ -2418,7 +2418,7 @@ function agentPublished(){
       </div>
       <div class="card"><div class="card-h"><h3>版本记录</h3><span class="hint">售前方案助手</span></div>
         <div class="timeline">
-          ${[['v12','12-27 14:41','当前线上 · 全量'],['v11','12-26 10:20','提示词补充轻资产口径'],['v10','12-24 16:05','接入知识库重排'],['v9','12-20 09:18','首版发布']].map(v=>`
+          ${[['v12','12-27 14:41','当前线上 · 全量'],['v11','12-26 10:20','提示词补充交付周期口径'],['v10','12-24 16:05','接入知识库重排'],['v9','12-20 09:18','首版发布']].map(v=>`
             <div class="tl"><span class="dotline"></span><span class="tm">${v[1]}</span><div class="tx"><b>${v[0]}</b><span>${v[2]}</span></div></div>`).join('')}
         </div>
         <button class="btn sm" style="margin-top:10px">回滚到 v11</button>
@@ -2501,7 +2501,21 @@ const PROVIDERS = [
   {v:'Google Cloud Vertex', m:'Gemini', en:'Vertex AI', st:'调试中', mods:['Gemini-2.0-Pro'], pin:'0.08', pout:'0.24', calls:'—', lat:'—'},
   {v:'Azure OpenAI', m:'GPT（企业专线）', en:'Azure OpenAI', st:'调试中', mods:['gpt-4o-azure'], pin:'0.20', pout:'0.60', calls:'—', lat:'—'},
   {v:'Mistral AI', m:'Mistral', en:'Mistral', st:'待接入', mods:['Mistral-Large-2'], pin:'0.14', pout:'0.42', calls:'—', lat:'—'},
-  {v:'昆仑万维', m:'天工', en:'SkyWork', st:'调试中', mods:['SkyWork-3.0','SkyWork-MoE'], pin:'0.02', pout:'0.04', calls:'—', lat:'—'}
+  {v:'昆仑万维', m:'天工', en:'SkyWork', st:'已接入', mods:['SkyWork-3.0','SkyWork-MoE'], pin:'0.02', pout:'0.04', calls:'228', lat:'336ms'},
+  {v:'华为云', m:'盘古', en:'Huawei Pangu', st:'已接入', mods:['Pangu-5-Turbo','Pangu-Lite'], pin:'0.04', pout:'0.08', calls:'212', lat:'302ms'},
+  {v:'京东云', m:'言犀', en:'JD Yanxi', st:'已接入', mods:['Yanxi-35B','Yanxi-Lite'], pin:'0.02', pout:'0.04', calls:'198', lat:'318ms'},
+  {v:'中国电信', m:'星辰', en:'TeleChat', st:'已接入', mods:['TeleChat-52B','TeleChat-7B'], pin:'0.012', pout:'0.024', calls:'186', lat:'352ms'},
+  {v:'中国移动', m:'九天', en:'Jiutian', st:'已接入', mods:['Jiutian-13B','Jiutian-Lite'], pin:'0.012', pout:'0.024', calls:'172', lat:'366ms'},
+  {v:'面壁智能', m:'MiniCPM', en:'ModelBest', st:'已接入', mods:['MiniCPM-4','MiniCPM-V-2.6'], pin:'0.008', pout:'0.016', calls:'164', lat:'248ms'},
+  {v:'澜舟科技', m:'孟子', en:'Langboat Mengzi', st:'已接入', mods:['Mengzi-13B','Mengzi-Lite'], pin:'0.01', pout:'0.02', calls:'148', lat:'286ms'},
+  {v:'网易有道', m:'子曰', en:'Youdao Ziyue', st:'已接入', mods:['Ziyue-13B','Ziyue-Lite'], pin:'0.014', pout:'0.028', calls:'136', lat:'292ms'},
+  {v:'浪潮信息', m:'源', en:'Yuan', st:'已接入', mods:['Yuan-2.0-M32','Yuan-Lite'], pin:'0.011', pout:'0.022', calls:'124', lat:'334ms'},
+  {v:'中兴通讯', m:'星云', en:'ZTE Nebula', st:'已接入', mods:['Nebula-13B','Nebula-Lite'], pin:'0.012', pout:'0.024', calls:'116', lat:'348ms'},
+  {v:'联想', m:'问天', en:'Lenovo WenTian', st:'已接入', mods:['WenTian-13B','WenTian-Lite'], pin:'0.012', pout:'0.024', calls:'104', lat:'356ms'},
+  {v:'云知声', m:'山海', en:'Unisound ShanHai', st:'已接入', mods:['ShanHai-13B','ShanHai-Lite'], pin:'0.01', pout:'0.02', calls:'96', lat:'312ms'},
+  {v:'出门问问', m:'序列猴子', en:'Mobvoi Monkey', st:'已接入', mods:['Monkey-13B','Monkey-Lite'], pin:'0.013', pout:'0.026', calls:'88', lat:'304ms'},
+  {v:'元象', m:'XVERSE', en:'XVERSE', st:'已接入', mods:['XVERSE-13B','XVERSE-MoE-A4.2B'], pin:'0.012', pout:'0.024', calls:'76', lat:'326ms'},
+  {v:'中科闻歌', m:'雅意', en:'Yayi', st:'已接入', mods:['Yayi-13B','Yayi-Lite'], pin:'0.011', pout:'0.022', calls:'68', lat:'338ms'}
 ];
 const MODEL_LIST = [...new Set(PROVIDERS.filter(p=>p.st==='已接入').flatMap(p=>p.mods))];
 
@@ -2710,21 +2724,21 @@ function agentKnowledge(){
           <div class="fld"><label>无结果兜底回复</label><textarea style="min-height:64px">暂未在资料库中找到对应内容，建议补充文档或转人工同事确认。</textarea></div>
         </div>
       </div>
-      <div class="card"><div class="card-h"><h3>分段预览</h3><span class="hint">方案书 P12 · 第 3 段</span></div>
+      <div class="card"><div class="card-h"><h3>分段预览</h3><span class="hint">交付 SOP · 第 3 段</span></div>
         <div style="font-size:12.3px;line-height:1.95;color:#3c434d;background:#fcfbf9;border:1px solid #efece6;border-radius:10px;padding:12px">
-          资金来源与用途：本轮资金主要投向研发与交付团队建设，用于提升项目承接与实施能力。公司硬件配套业务按订单采购，不囤货、不压款、不垫资，因此资金占用主要集中在人员与研发投入。<span style="color:#98a1ad">…</span>
+          交付与验收：项目按「环境勘察—接口联调—灰度试运行—正式验收」四阶段推进，每阶段输出调研记录、联调报告与验收单。路侧设备接入前需完成时间同步与心跳校验，试点路口连续 72 小时无中断方可进入正式验收。<span style="color:#98a1ad">…</span>
         </div>
         <div style="display:flex;gap:8px;margin-top:10px;align-items:center;font-size:11.4px;color:#98a1ad">
           <span class="pill ok">已索引</span><span>318 字</span><span>·</span><span>向量 1024 维</span>
         </div>
       </div>
       <div class="card"><div class="card-h"><h3>召回测试</h3><span class="hint">Query</span></div>
-        <div class="fld"><input placeholder="输入问题，例如：轻资产的资金用途怎么说明？" style="width:100%;height:38px;border:1px solid #e6e2da;border-radius:9px;padding:0 11px;background:#fcfbf9"></div>
+        <div class="fld"><input placeholder="输入问题，例如：路口设备心跳抖动怎么排查？" style="width:100%;height:38px;border:1px solid #e6e2da;border-radius:9px;padding:0 11px;background:#fcfbf9"></div>
         <div style="margin-top:10px;font-size:12px;color:#6d7480;line-height:1.9">
           <b style="color:#14181d">命中片段 3 条</b><br>
-          1. 资金来源与用途 · 相似度 0.86 · 方案书 P12<br>
-          2. 技术服务收入口径 · 相似度 0.79 · 产品说明 P6<br>
-          3. 知识产权与专利组合 · 相似度 0.74 · 白皮书 P9
+          1. 设备接入与心跳校验规范 · 相似度 0.87 · 交付 SOP P9<br>
+          2. 路口联调与验收标准 · 相似度 0.81 · 产品说明 P6<br>
+          3. 模组接口与时序要求 · 相似度 0.76 · 技术白皮书 P9
         </div>
         <button class="btn sm" style="margin-top:10px">开始召回</button>
       </div>
@@ -3132,12 +3146,12 @@ function openPublish(id){
 function replyFor(q,a){
   a=a||AGENTS[0]||{name:'智能体',desc:''};
   const n=a.name;
-  if(/轻资产|资金|杠杆/.test(q)) return '建议按「投入用途—放大方式—回报口径」三段说明：软件与技术服务收入不占用库存、不垫资；硬件按订单采购，不囤货不压款；资金主要投向研发与交付团队，用于放大项目承接能力。';
-  if(/技术凭证|专利|软著|收入/.test(q)) return '技术主营可拆为软件开发、软著授权、专利许可与技术服务四类，均有交付合同与验收单支撑；硬件贸易单独列示，避免与技术收入混同。';
+  if(/实施周期|交付周期|多久|上线/.test(q)) return '试点路口从勘察到灰度上线通常 4—6 周：第 1 周环境勘察与点位确认，第 2—3 周设备安装与接口联调，第 4 周灰度试运行，第 5—6 周按路口批量复制并完成验收。设备断网、供电不稳会显著拉长联调时间，建议先做点位评估。';
+  if(/接口|协议|对接|通信/.test(q)) return '平台对下支持 MQTT、GB/T 28181 与私有 TCP 协议三类接入，对上提供 RESTful 与 WebSocket 两种方式；对接前需先确认设备型号、固件版本与时间同步方式，联调阶段以 15 分钟粒度核对心跳与上报完整性。';
   if(/报价|折扣|价格|拆/.test(q)) return '常规做法是拆成两条线报价：技术服务按人天与里程碑计价，硬件按型号与数量单独列；折扣超过 15% 需走事业部审批，报价单会自动标注审批路径。';
   if(/发票|开票/.test(q)) return '发票可在订单详情页提交申请，增值税专用发票需提供纳税人识别号与开户行信息，一般在 3 个工作日内开具并推送电子票。';
   if(/心跳|离线|告警|设备|排查/.test(q)) return '建议按「链路—供电—配置」三步定位：先看交换机端口与光模块收发光，再核对设备供电与防雷接地，最后比对配置版本与心跳周期。若 15 分钟内未恢复，工单自动升级至二级值班。';
-  if(/知识产权|条款|合同|履约/.test(q)) return '知识产权归属建议改为「乙方交付成果的著作权归甲方，乙方保留通用组件与底层技术的复用权」，同时补充保密期限与违约救济条款，避免权属与后续复用冲突。';
+  if(/条款|合同|履约|保密|验收/.test(q)) return '建议把验收标准写成可判定条目：功能项按清单逐条勾选，性能项给出量化阈值与测量方法，并约定 30 日试运行期。保密义务、变更流程与延期责任单独成条，避免与交付范围混在同一段落。';
   if(/简历|面试|匹配/.test(q)) return '按「硬性条件 / 项目深度 / 稳定性」三维打分：硬性条件不符直接归入待定；项目深度看是否有端到端负责经验；稳定性关注近两段任职时长与变动原因。可先出 5 个结构化问题。';
   if(/舆情|负面|监控|关键词/.test(q)) return '当前口径下负面线索主要集中在交付时效与服务响应两类，情感占比约 18%。建议按「事实澄清—客户沟通—内容沉淀」处置，并在 24 小时内回复首条高传播内容。';
   if(/待办|总结|纪要|邮件/.test(q)) return '已按「结论 / 待办 / 责任人 / 时间」整理：3 项结论、5 条待办，其中 2 条需本周内闭环。需要我导出为邮件正文或待办清单吗？';
