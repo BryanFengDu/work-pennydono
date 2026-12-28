@@ -630,6 +630,67 @@ main.view{padding:22px 26px 64px;min-width:0}
   .stat4{grid-template-columns:repeat(2,minmax(0,1fr))}
   .drawer{width:100%}
 }
+
+/* ============ 交通地图全览 ============ */
+.mapgrid{display:grid;grid-template-columns:minmax(0,1fr) 336px;gap:14px;align-items:start}
+.mapcard{padding:0;overflow:hidden}
+.mapcard>.card-h{padding:11px 15px}
+.mapbody{position:relative;background:#f7f5ef;overflow:hidden}
+.mapbody>svg{display:block;width:100%;height:min(calc(100vh - 246px),640px);min-height:400px}
+.map-live{position:absolute;left:12px;top:12px;display:flex;gap:7px;flex-wrap:wrap;max-width:calc(100% - 130px)}
+.mlive{background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:9px;padding:6px 10px 5px;
+  box-shadow:0 2px 10px rgba(20,24,29,.06);backdrop-filter:blur(6px);min-width:92px}
+.mlive b{display:block;font-size:15px;font-weight:600;letter-spacing:-.01em;line-height:1.15;
+  font-family:"SFProDisplay",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.mlive span{font-size:10px;color:var(--mute);letter-spacing:.02em}
+.mlive i{font-style:normal;font-size:9.5px;color:var(--ok);margin-left:4px}
+.mlive i.dn{color:var(--bad)}
+.map-tools{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:5px}
+.mchip{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.92);border:1px solid var(--line);
+  border-radius:8px;padding:5px 9px;font-size:11px;color:var(--sub);cursor:pointer;box-shadow:0 2px 8px rgba(20,24,29,.05)}
+.mchip.on{background:#fff;border-color:var(--blue-line);color:var(--blue);font-weight:550}
+.mchip .sw{width:9px;height:9px;border-radius:3px;background:#cfd5de}
+.map-legend{position:absolute;left:12px;bottom:12px;display:flex;gap:12px;align-items:center;
+  background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:9px;padding:6px 11px;
+  font-size:10.5px;color:var(--sub);box-shadow:0 2px 10px rgba(20,24,29,.05)}
+.map-legend span{display:inline-flex;align-items:center;gap:5px}
+.map-legend i{width:16px;height:4px;border-radius:2px;display:inline-block}
+.map-scale{position:absolute;right:12px;bottom:12px;font-size:10px;color:var(--mute);font-family:var(--mono);
+  background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:6px;padding:3px 8px}
+.mapside{display:flex;flex-direction:column;gap:14px}
+.mapside .card{overflow:hidden}
+.mapside .tb{min-width:0}
+.mapside .tb th,.mapside .tb td{padding:8px 5px;font-size:11.4px;white-space:nowrap}
+.mapside .tb th:first-child,.mapside .tb td:first-child{padding-left:14px}
+.mapside .tb th:last-child,.mapside .tb td:last-child{padding-right:14px}
+.mapside .pill{font-size:10.2px;padding:1px 6px}
+.jam-top{display:flex;align-items:flex-end;gap:8px}
+.jam-num{font-size:34px;font-weight:600;line-height:1;letter-spacing:-.02em;font-family:"SFProDisplay",-apple-system,sans-serif}
+.jam-tag{font-size:11px;padding:2px 7px;border-radius:6px;background:var(--warn-soft);color:var(--warn);margin-bottom:3px}
+.jam-sub{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-top:8px}
+.mini-list{display:flex;flex-direction:column}
+.mini-list .mi{display:flex;gap:8px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line2);font-size:11.8px}
+.mini-list .mi:last-child{border-bottom:0}
+.mini-list .mt{font-family:var(--mono);font-size:10.5px;color:var(--mute);padding-top:2px;min-width:34px}
+.mini-list .mb{flex:1;color:#4a5260}
+.mini-list .mb b{display:block;font-weight:550;color:var(--ink);margin-bottom:2px}
+.blink{animation:mblink 1.4s infinite}
+@keyframes mblink{0%,100%{opacity:1}50%{opacity:.35}}
+.sig-dot{transition:fill .5s ease}
+@media(max-width:1180px){
+  .mapgrid{grid-template-columns:minmax(0,1fr)}
+  .mapbody>svg{height:520px}
+  .mapside{flex-direction:row;flex-wrap:wrap}
+  .mapside>.card{flex:1 1 260px}
+}
+@media(max-width:700px){
+  .map-live{max-width:calc(100% - 24px);left:10px;top:10px}
+  .mlive{min-width:74px;padding:5px 8px 4px}
+  .mlive b{font-size:13px}
+  .mapbody>svg{height:420px;min-height:320px}
+  .map-tools{display:none}
+  .map-legend{display:none}
+}
 </style>
 </head>
 <body>
@@ -758,7 +819,7 @@ main.view{padding:22px 26px 64px;min-width:0}
         <button class="btn-login" type="submit">登录统一后台</button>
       </form>
       <div class="note"><b>安全提示</b>本系统仅限授权账号访问，登录行为将记录至审计日志。</div>
-      <div class="log-foot"><span id="lastLogin">上次登录 2026-12-27 21:40 · 北京市 · Chrome 131</span><span>v2.3.0</span></div>
+      <div class="log-foot"><span id="lastLogin">上次登录 2026-12-27 21:40 · 北京市 · Chrome 131</span><span>v2.4.0</span></div>
     </div>
   </div>
 </section>
@@ -785,7 +846,7 @@ main.view{padding:22px 26px 64px;min-width:0}
   <div class="p-body">
     <span class="p-eyebrow"><span class="dot"></span>Select System · 系统选择</span>
     <h1>选择要进入的业务系统</h1>
-    <p class="p-lead">车路云一体化云控平台与 AI 智能体平台运行中；通讯信息与舆情监控平台已交付上线，访问权限按业务域分别开通。</p>
+    <p class="p-lead">车路云一体化云控平台与 AI 智能体平台运行中；通讯信息与舆情监控平台已交付上线，另有集成电路智能控制、AI 视觉模组适配两套系统在研，访问权限按业务域分别开通。</p>
     <div class="sys-grid">
       <div class="sys live" data-sys="cloud">
         <div class="sys-top">
@@ -809,6 +870,26 @@ main.view{padding:22px 26px 64px;min-width:0}
       </div>
       <div class="sys locked">
         <div class="sys-top">
+          <div class="sys-ic gray"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="1.8"/><path d="M10 3.5v3M14 3.5v3M10 17.5v3M14 17.5v3M3.5 10h3M3.5 14h3M17.5 10h3M17.5 14h3"/></svg></div>
+          <div><h3>集成电路 · 智能控制系统</h3><div class="en">IC Intelligent Control</div></div>
+          <span class="pill warn">开发中</span>
+        </div>
+        <p class="desc">面向智能控制模组的芯片级参数管理、固件下发与工况监测，覆盖模组选型、烧录校验与运行数据回传。</p>
+        <div class="sys-tags"><span class="tag">固件下发</span><span class="tag">参数配置</span><span class="tag">工况监测</span></div>
+        <div class="sys-foot"><span>系统正在开发，暂未开放登录</span><span class="go">登录受限</span></div>
+      </div>
+      <div class="sys locked">
+        <div class="sys-top">
+          <div class="sys-ic gray"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 12s3.6-6 9.5-6 9.5 6 9.5 6-3.6 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="2.6"/></svg></div>
+          <div><h3>AI 视觉模组 · 功能适配</h3><div class="en">Vision Module Adaptation</div></div>
+          <span class="pill warn">开发中</span>
+        </div>
+        <p class="desc">视觉模组的算法适配与场景标定：摄像头接入、模型版本匹配、精度回归测试与适配报告生成。</p>
+        <div class="sys-tags"><span class="tag">算法适配</span><span class="tag">场景标定</span><span class="tag">精度回归</span></div>
+        <div class="sys-foot"><span>系统正在开发，暂未开放登录</span><span class="go">登录受限</span></div>
+      </div>
+      <div class="sys locked">
+        <div class="sys-top">
           <div class="sys-ic gray"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6.5h16v11H4z"/><path d="M4 11h16"/><path d="M8.5 15h4"/></svg></div>
           <div><h3>通讯信息管理平台</h3><div class="en">Messaging Console</div></div>
           <span class="pill">已交付</span>
@@ -829,7 +910,7 @@ main.view{padding:22px 26px 64px;min-width:0}
       </div>
     </div>
     <div class="p-metrics">
-      <div><b>4</b><span>在管业务系统</span></div>
+      <div><b>6</b><span>在管业务系统</span></div>
       <div><b>2</b><span>已开通系统</span></div>
       <div><b>99.96%</b><span>近 30 日可用率</span></div>
       <div><b>1,284</b><span>今日平台调用</span></div>
@@ -1327,7 +1408,7 @@ $('#pLogout').addEventListener('click', doLogout);
 
 /* ===================== 门户 ===================== */
 function showPortal(){
-  STATE.sys=null; destroyCharts(); stopTwin();
+  STATE.sys=null; destroyCharts(); stopTwin(); stopMapTick();
   $('#login').classList.add('hidden'); $('#console').classList.add('hidden'); $('#portal').classList.remove('hidden');
   $('#cityWrap').classList.add('hidden');
   document.title='统一业务后台管理系统 - 北京陪诺科技有限公司';
@@ -1366,6 +1447,7 @@ const NAV = {
   cloud:[
     {sec:'云控运行'},
     {k:'dash', t:'运行总览', i:'grid'},
+    {k:'map', t:'交通地图全览', i:'pin'},
     {k:'twin', t:'数字孪生路口', i:'map'},
     {k:'video', t:'视频与识别', i:'eye'},
     {k:'events', t:'事件中心', i:'bell', c:8},
@@ -1400,6 +1482,7 @@ const NAV = {
 const ICONS = {
   grid:'<rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/>',
   map:'<path d="M9 4.5L3.5 7v12.5L9 17l6 2.5 5.5-2.5V4.5L15 7 9 4.5z"/><path d="M9 4.5v12.5M15 7v12.5"/>',
+  pin:'<path d="M12 21s6.5-6.1 6.5-10.4A6.5 6.5 0 0 0 5.5 10.6C5.5 14.9 12 21 12 21z"/><circle cx="12" cy="10.4" r="2.4"/>',
   car:'<path d="M4.5 15.5h15v-3.2l-2-4.2H6.5l-2 4.2v3.2z"/><path d="M4.5 15.5v2.5M19.5 15.5v2.5M7.5 12h9"/><circle cx="7.8" cy="13.4" r=".9"/><circle cx="16.2" cy="13.4" r=".9"/>',
   chip:'<rect x="6.5" y="6.5" width="11" height="11" rx="2.4"/><path d="M10 3v3M14 3v3M10 18v3M14 18v3M3 10h3M3 14h3M18 10h3M18 14h3"/>',
   bell:'<path d="M18 15.5V11a6 6 0 1 0-12 0v4.5L4.5 18h15L18 15.5z"/><path d="M10 20.5h4"/>',
@@ -1680,6 +1763,182 @@ function cloudSignal(){
   </div>
   <div class="card" style="margin-top:14px"><div class="card-h"><h3>近 24 小时平均延误</h3><span class="hint">秒</span></div><div class="chart" id="chSignalDelay"></div></div>`;
 }
+function cloudMap(){
+  const nodes=[['朝阳北大街 × 七一路',380,140],['朝阳北大街 × 东风路',380,300],['恒祥北大街 × 五四路',150,470],
+               ['长城北大街 × 复兴路',620,470],['乐凯北大街 × 天威路',150,610],['裕华东路 × 莲池南大街',860,300]];
+  const seg=[
+    ['0,140 380,140','slow'],['380,140 860,140','free'],['860,140 1080,140','free'],
+    ['0,300 380,300','slow'],['380,300 620,300','jam'],['620,300 1080,300','free'],
+    ['0,470 150,470','free'],['150,470 620,470','slow'],['620,470 860,470','jam'],['860,470 1080,470','slow'],
+    ['0,610 620,610','free'],['620,610 1080,610','slow'],
+    ['380,0 380,140','free'],['380,140 380,300','jam'],['380,300 380,700','slow'],
+    ['150,300 150,470','free'],['150,470 150,700','slow'],
+    ['620,140 620,470','slow'],['620,470 620,700','free'],
+    ['860,0 860,300','slow'],['860,300 860,700','free']
+  ];
+  const jamColor={free:'#3f9a6b',slow:'#dfa435',jam:'#cb4b3d'};
+  const blocks=[];
+  const cols=[[0,150],[150,380],[380,620],[620,860],[860,1080]];
+  const rows=[[0,140],[140,300],[300,470],[470,610],[610,700]];
+  cols.forEach((c,ci)=>rows.forEach((r,ri)=>{
+    const inset=11, w=c[1]-c[0]-inset*2, h=r[1]-r[0]-inset*2;
+    if(w<=6||h<=6) return;
+    const tone=(ci+ri)%3===0?'#ece7dd':'#f0ece4';
+    blocks.push(`<rect x="${c[0]+inset}" y="${r[0]+inset}" width="${w}" height="${h}" rx="4" fill="${tone}"/>`);
+    if(w>70&&h>52) blocks.push(`<rect x="${c[0]+inset+8}" y="${r[0]+inset+8}" width="${Math.min(w-16,44)}" height="${Math.min(h-16,20)}" rx="2.5" fill="#e4dfd5"/>`);
+  }));
+  return `
+  <div class="pagehead"><div><h1>交通地图全览<small>Traffic Map Overview</small></h1><p>${CITY.n}市主城区 · ${INTRS.length} 个路口 · 21 条路段 · 图层每 2 秒刷新</p></div>
+    <div class="ph-actions"><button class="btn sm">${ico('download')}导出路况快照</button><button class="btn sm">${ico('expand')}全屏地图</button><button class="btn sm pri">${ico('refresh')}刷新图层</button></div></div>
+  <div class="mapgrid">
+    <div class="card mapcard">
+      <div class="card-h"><h3>实时路况图层</h3><span class="hint">${CITY.n} · 信号灯 / 拥堵 / 事故 / 车辆轨迹</span></div>
+      <div class="mapbody">
+        <svg id="tmap" viewBox="0 0 1080 700" preserveAspectRatio="xMidYMid meet">
+          <rect width="1080" height="700" fill="#f7f5ef"/>
+          ${blocks.join('')}
+          <rect x="648" y="486" width="158" height="96" rx="6" fill="#e8efe2"/>
+          <circle cx="676" cy="512" r="6" fill="#d8e5d1"/><circle cx="712" cy="528" r="5" fill="#d8e5d1"/>
+          <circle cx="760" cy="506" r="7" fill="#d8e5d1"/><circle cx="782" cy="552" r="5" fill="#d8e5d1"/>
+          <path d="M-20 668 C 210 606 300 528 424 474 S 704 358 826 236 S 1002 122 1100 88" fill="none" stroke="#e2ebef" stroke-width="28"/>
+          <path d="M-20 668 C 210 606 300 528 424 474 S 704 358 826 236 S 1002 122 1100 88" fill="none" stroke="#eef5f8" stroke-width="20"/>
+          ${[140,300,470,610].map(y=>`<line x1="0" y1="${y}" x2="1080" y2="${y}" stroke="#e2ddd2" stroke-width="17"/><line x1="0" y1="${y}" x2="1080" y2="${y}" stroke="#ffffff" stroke-width="12"/>`).join('')}
+          ${[150,380,620,860].map(x=>`<line x1="${x}" y1="0" x2="${x}" y2="700" stroke="#e2ddd2" stroke-width="17"/><line x1="${x}" y1="0" x2="${x}" y2="700" stroke="#ffffff" stroke-width="12"/>`).join('')}
+          <path d="M40 40 H1040 V660 H40 Z" fill="none" stroke="#ded9cd" stroke-width="9" stroke-linejoin="round"/>
+          <path d="M40 40 H1040 V660 H40 Z" fill="none" stroke="#fbfaf6" stroke-width="5" stroke-linejoin="round"/>
+          ${seg.map(s=>{const a=s[0].split(' ')[0].split(','),b=s[0].split(' ')[1].split(',');
+            return `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${jamColor[s[1]]}" stroke-width="6" stroke-linecap="round" opacity=".9"/>`;}).join('')}
+          <g font-size="9.5" fill="#9aa2ae" font-family="-apple-system,sans-serif">
+            <text x="72" y="132">七一路</text><text x="792" y="132">七一路</text>
+            <text x="700" y="292">东风路</text><text x="252" y="462">五四路</text>
+            <text x="60" y="602">天威路</text><text x="702" y="602">天威路</text>
+            <text transform="translate(392,196) rotate(90)">朝阳北大街</text>
+            <text transform="translate(162,392) rotate(90)">恒祥北大街</text>
+            <text transform="translate(632,300) rotate(90)">长城北大街</text>
+            <text transform="translate(872,382) rotate(90)">莲池南大街</text>
+            <text x="906" y="292">裕华东路</text>
+          </g>
+          ${nodes.map((n,i)=>`
+            <circle cx="${n[1]}" cy="${n[2]}" r="11" fill="#ffffff" opacity=".95"/>
+            <circle class="sig-dot" data-i="${i}" cx="${n[1]}" cy="${n[2]}" r="6" fill="#3f9a6b" stroke="#ffffff" stroke-width="2"/>
+            <circle cx="${n[1]}" cy="${n[2]}" r="15" fill="none" stroke="${i%2?'#dfa435':'#3f9a6b'}" stroke-width="1" opacity=".28"/>`).join('')}
+          <g class="blink">
+            <circle cx="620" cy="470" r="13" fill="#fdeeed"/><circle cx="620" cy="470" r="8" fill="#cb4b3d"/>
+            <text x="620" y="473.5" text-anchor="middle" font-size="9" fill="#fff" font-weight="700">!</text>
+            <circle cx="380" cy="300" r="13" fill="#fdeeed"/><circle cx="380" cy="300" r="8" fill="#cb4b3d"/>
+            <text x="380" y="303.5" text-anchor="middle" font-size="9" fill="#fff" font-weight="700">!</text>
+          </g>
+          ${nodes.map((n,i)=>{
+            const lx=n[1]+(n[1]>800?-16:n[1]>600?12:14), ly=n[2]+(i%2?26:-18);
+            const anchor=n[1]>800?'end':'start';
+            return `<g><rect x="${anchor==='end'?lx-118:lx-6}" y="${ly-13}" width="124" height="19" rx="5" fill="#ffffff" opacity=".9"/>
+              <text x="${lx}" y="${ly}" font-size="10.5" fill="#4a5260" text-anchor="${anchor}" font-family="-apple-system,sans-serif">${n[0]}</text></g>`;
+          }).join('')}
+          <g stroke="none">
+            <path id="mpA" d="M-10 300 H1090" fill="none"/>
+            <path id="mpB" d="M380 -10 V710" fill="none"/>
+            <path id="mpC" d="M-10 470 H1090" fill="none"/>
+            <path id="mpD" d="M860 710 V-10" fill="none"/>
+            <path id="mpE" d="M-10 610 H1090" fill="none"/>
+          </g>
+          ${[0,1,2,3,4,5,6].map(i=>`<g class="mapcar" transform="translate(380,${120+i*60})"><circle r="5.5" fill="#ffffff" opacity=".85"/><circle r="3" fill="${i%3===0?'#002fa7':'#3a4353'}"/></g>`).join('')}
+        </svg>
+        <div class="map-live">
+          <div class="mlive"><b id="mapIdx2">2.41</b><span>拥堵指数</span></div>
+          <div class="mlive"><b id="mapVeh2">${KP.veh.toLocaleString()}</b><span>在网车辆</span></div>
+          <div class="mlive"><b id="mapSpeed2">${KP.speed}</b><span>平均车速 km/h</span></div>
+          <div class="mlive"><b id="mapEv2">3</b><span>待处置事件</span></div>
+        </div>
+        <div class="map-tools">
+          <div class="mchip on"><span class="sw" style="background:#3f9a6b"></span>路况</div>
+          <div class="mchip on"><span class="sw" style="background:#dfa435"></span>信号灯</div>
+          <div class="mchip on"><span class="sw" style="background:#cb4b3d"></span>事故</div>
+          <div class="mchip on"><span class="sw" style="background:#002fa7"></span>车辆</div>
+        </div>
+        <div class="map-legend">
+          <span><i style="background:#3f9a6b"></i>畅通</span>
+          <span><i style="background:#dfa435"></i>缓行</span>
+          <span><i style="background:#cb4b3d"></i>拥堵</span>
+          <span style="color:#98a1ad">比例 1:20000</span>
+        </div>
+        <div class="map-scale">GCJ-02 · 2s</div>
+      </div>
+    </div>
+    <div class="mapside">
+      <div class="card">
+        <div class="card-h"><h3>区域拥堵指数</h3><span class="hint">每 2 秒刷新</span></div>
+        <div class="jam-top"><div class="jam-num" id="jamIdx">2.41</div><div class="jam-tag" id="jamTag">轻度拥堵</div></div>
+        <div class="jam-sub"><span>较 1 小时前</span><b style="color:#bf3b34" id="jamDelta">+0.12</b></div>
+        <svg viewBox="0 0 300 46" style="width:100%;height:46px;margin-top:8px" preserveAspectRatio="none">
+          <polyline id="sparkLine" fill="none" stroke="#002fa7" stroke-width="1.6" points=""/>
+          <polyline id="sparkArea" fill="#002fa70f" stroke="none" points=""/>
+        </svg>
+        <div class="mini-row"><span>平均行程车速</span><b class="num" id="mapSpeed">${KP.speed} km/h</b></div>
+        <div class="mini-row"><span>在网车辆</span><b class="num" id="mapVeh">${KP.veh.toLocaleString()}</b></div>
+        <div class="mini-row"><span>今日通行量</span><b class="num" id="mapFlow">${KP.flow} 万辆</b></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h3>重点路段状态</h3><span class="hint">实时</span></div>
+        <div class="tbl-wrap"><table class="tb" style="font-size:11.6px"><thead><tr><th>路段</th><th>车速</th><th>状态</th></tr></thead><tbody>
+          ${[['朝阳北大街（北段）',38.4,'缓行'],['朝阳北大街（东段）',40.3,'畅通'],['七一路（西段）',21.6,'拥堵'],['五四路（中段）',33.2,'缓行'],['长城北大街（南段）',18.4,'拥堵'],['裕华东路（东段）',44.1,'畅通']].map(r=>`
+            <tr><td>${r[0]}</td><td class="num">${r[1]}</td>
+            <td><span class="pill ${r[2]==='畅通'?'ok':r[2]==='缓行'?'warn':'bad'}">${r[2]}</span></td></tr>`).join('')}
+        </tbody></table></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h3>实时事件</h3><span class="hint">今日 ${KP.sessions} 条</span></div>
+        <div class="mini-list">
+          <div class="mi"><span class="mt">14:38</span><div class="mb"><b>左转排队溢出 240m</b>朝阳北大街 × 七一路 · 已推送信号优化</div></div>
+          <div class="mi"><span class="mt">14:19</span><div class="mb"><b>事故车辆占道</b>长城北大街 × 复兴路 · 交警已到场</div></div>
+          <div class="mi"><span class="mt">14:05</span><div class="mb"><b>视频流中断</b>裕华东路 × 莲池南大街 · 派单运维二组</div></div>
+          <div class="mi"><span class="mt">13:46</span><div class="mb"><b>逆行事件</b>朝阳北大街 × 东风路 · 已推送执法端</div></div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+let MAP_T=null, MAP_CAR=null, MAP_HIST=[2.2,2.26,2.31,2.28,2.36,2.33,2.4,2.41];
+function startMapTick(){
+  stopMapTick();
+  const carEls=Array.from(document.querySelectorAll('.mapcar'));
+  const paths=['mpA','mpB','mpC','mpD','mpE'].map(id=>document.getElementById(id));
+  const prog=[0.12,0.52,0.3,0.66,0.8,0.22,0.44];
+  MAP_CAR=setInterval(()=>{
+    carEls.forEach((c,i)=>{
+      const p=paths[i%paths.length]; if(!p||!p.getTotalLength) return;
+      prog[i]=(prog[i]+0.0022+(i%3)*0.0007)%1;
+      const pt=p.getPointAtLength(p.getTotalLength()*prog[i]);
+      c.setAttribute('transform','translate('+pt.x.toFixed(1)+','+pt.y.toFixed(1)+')');
+    });
+  },90);
+  MAP_T=setInterval(()=>{
+    const rnd=(a,b)=>a+Math.random()*(b-a);
+    const idx=(2.2+Math.random()*0.9);
+    const v=Math.round(KP.veh*(0.975+Math.random()*0.05));
+    const sp=(KP.speed*(0.95+Math.random()*0.1)).toFixed(1);
+    const flow=(parseFloat(KP.flow)+rnd(-0.03,0.05)).toFixed(2);
+    const set=(id,val)=>{const el=document.getElementById(id); if(el) el.textContent=val;};
+    set('mapIdx2',idx.toFixed(2)); set('jamIdx',idx.toFixed(2));
+    set('mapVeh2',v.toLocaleString()); set('mapVeh',v.toLocaleString());
+    set('mapSpeed2',sp); set('mapSpeed',sp+' km/h');
+    set('mapFlow',flow+' 万辆');
+    set('mapEv2',3+Math.round(Math.random()));
+    const tag=document.getElementById('jamTag');
+    if(tag){ tag.textContent=idx>2.75?'中度拥堵':idx>2.45?'轻度拥堵':'基本畅通'; }
+    const d=document.getElementById('jamDelta');
+    if(d){ const dv=(idx-2.29).toFixed(2); d.textContent=(dv>0?'+':'')+dv; d.style.color=dv>0?'#bf3b34':'#1f8a5f'; }
+    MAP_HIST.push(idx); if(MAP_HIST.length>26) MAP_HIST.shift();
+    const pts=MAP_HIST.map((val,i)=>[(i/(MAP_HIST.length-1))*300, 44-((val-2.0)/1.2)*38]);
+    const line=document.getElementById('sparkLine'), area=document.getElementById('sparkArea');
+    if(line){ line.setAttribute('points',pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')); }
+    if(area){ area.setAttribute('points','0,46 '+pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')+' 300,46'); }
+    document.querySelectorAll('.sig-dot').forEach((s,i)=>{
+      const phase=(Math.floor(Date.now()/2000)+i)%3;
+      s.setAttribute('fill',phase===0?'#3f9a6b':phase===1?'#dfa435':'#cb4b3d');
+    });
+  },2000);
+}
+function stopMapTick(){ if(MAP_T){clearInterval(MAP_T);MAP_T=null;} if(MAP_CAR){clearInterval(MAP_CAR);MAP_CAR=null;} }
 function cloudVideo(){
   const cams = INTRS.map((it,i)=>({n:it.n, code:it.code, cnt:26+((i*17+CITY.k.length*5)%42)}));
   const recs = [
@@ -2224,15 +2483,15 @@ function createAgent(k){
 
 /* ===================== 模型服务 · 多模型接入 ===================== */
 const PROVIDERS = [
-  {v:'阿里云百炼', m:'通义千问', en:'Alibaba Bailian', st:'已接入', mods:['Qwen2.5-72B','Qwen2.5-32B','Qwen-VL-Max'], pin:'0.02', pout:'0.06', calls:'3,842', lat:'312ms'},
-  {v:'火山方舟', m:'豆包大模型', en:'Volcengine Ark', st:'已接入', mods:['Doubao-pro-32k','Doubao-lite-4k'], pin:'0.0008', pout:'0.002', calls:'2,196', lat:'186ms'},
-  {v:'百度智能云', m:'文心一言', en:'Baidu ERNIE', st:'已接入', mods:['ERNIE-4.0-Turbo','ERNIE-Speed'], pin:'0.03', pout:'0.09', calls:'1,408', lat:'404ms'},
-  {v:'智谱开放平台', m:'GLM', en:'Zhipu AI', st:'已接入', mods:['GLM-4-Plus','GLM-4-Flash'], pin:'0.05', pout:'0.05', calls:'1,264', lat:'268ms'},
-  {v:'深度求索', m:'DeepSeek', en:'DeepSeek', st:'已接入', mods:['DeepSeek-V3','DeepSeek-R1'], pin:'0.001', pout:'0.002', calls:'986', lat:'352ms'},
-  {v:'月之暗面', m:'Kimi', en:'Moonshot AI', st:'已接入', mods:['moonshot-v1-128k','moonshot-v1-32k'], pin:'0.06', pout:'0.06', calls:'742', lat:'298ms'},
-  {v:'讯飞开放平台', m:'星火大模型', en:'iFlytek Spark', st:'已接入', mods:['Spark-4.0-Ultra','Spark-Lite'], pin:'0.03', pout:'0.06', calls:'614', lat:'386ms'},
-  {v:'腾讯云', m:'混元大模型', en:'Tencent Hunyuan', st:'已接入', mods:['hunyuan-pro','hunyuan-standard'], pin:'0.04', pout:'0.08', calls:'508', lat:'296ms'},
-  {v:'MiniMax', m:'abab', en:'MiniMax', st:'已接入', mods:['abab6.5s-chat','abab6.5g-chat'], pin:'0.01', pout:'0.02', calls:'436', lat:'274ms'},
+  {v:'阿里云百炼', m:'通义千问', en:'Alibaba Bailian', st:'已接入', mods:['Qwen2.5-72B','Qwen2.5-32B','Qwen2.5-Coder-32B','Qwen2.5-VL-7B','Qwen-VL-Max'], pin:'0.02', pout:'0.06', calls:'3,842', lat:'312ms'},
+  {v:'火山方舟', m:'豆包大模型', en:'Volcengine Ark', st:'已接入', mods:['Doubao-pro-32k','Doubao-lite-4k','Doubao-vision-pro'], pin:'0.0008', pout:'0.002', calls:'2,196', lat:'186ms'},
+  {v:'百度智能云', m:'文心一言', en:'Baidu ERNIE', st:'已接入', mods:['ERNIE-4.0-Turbo','ERNIE-4.5','ERNIE-Speed'], pin:'0.03', pout:'0.09', calls:'1,408', lat:'404ms'},
+  {v:'智谱开放平台', m:'GLM', en:'Zhipu AI', st:'已接入', mods:['GLM-4-Plus','GLM-4-Flash','GLM-4-Voice'], pin:'0.05', pout:'0.05', calls:'1,264', lat:'268ms'},
+  {v:'深度求索', m:'DeepSeek', en:'DeepSeek', st:'已接入', mods:['DeepSeek-V3','DeepSeek-R1','DeepSeek-V2.5'], pin:'0.001', pout:'0.002', calls:'986', lat:'352ms'},
+  {v:'月之暗面', m:'Kimi', en:'Moonshot AI', st:'已接入', mods:['moonshot-v1-128k','moonshot-v1-32k','Kimi-K2'], pin:'0.06', pout:'0.06', calls:'742', lat:'298ms'},
+  {v:'讯飞开放平台', m:'星火大模型', en:'iFlytek Spark', st:'已接入', mods:['Spark-4.0-Ultra','Spark-Max','Spark-Lite'], pin:'0.03', pout:'0.06', calls:'614', lat:'386ms'},
+  {v:'腾讯云', m:'混元大模型', en:'Tencent Hunyuan', st:'已接入', mods:['hunyuan-pro','hunyuan-turbo','hunyuan-standard'], pin:'0.04', pout:'0.08', calls:'508', lat:'296ms'},
+  {v:'MiniMax', m:'abab', en:'MiniMax', st:'已接入', mods:['abab7-chat','abab6.5s-chat','abab6.5g-chat'], pin:'0.01', pout:'0.02', calls:'436', lat:'274ms'},
   {v:'百川智能', m:'Baichuan', en:'Baichuan AI', st:'已接入', mods:['Baichuan4-Turbo','Baichuan3-Turbo'], pin:'0.015', pout:'0.015', calls:'372', lat:'326ms'},
   {v:'零一万物', m:'Yi', en:'01.AI', st:'已接入', mods:['Yi-Large','Yi-Lightning'], pin:'0.02', pout:'0.02', calls:'318', lat:'344ms'},
   {v:'商汤科技', m:'日日新', en:'SenseTime', st:'已接入', mods:['SenseNova-5.0','SenseNova-Lite'], pin:'0.03', pout:'0.06', calls:'286', lat:'418ms'},
@@ -2241,7 +2500,8 @@ const PROVIDERS = [
   {v:'Anthropic（合规专线）', m:'Claude', en:'Anthropic via Proxy', st:'已接入', mods:['Claude-3.7-Sonnet'], pin:'0.22', pout:'0.72', calls:'148', lat:'1,680ms'},
   {v:'Google Cloud Vertex', m:'Gemini', en:'Vertex AI', st:'调试中', mods:['Gemini-2.0-Pro'], pin:'0.08', pout:'0.24', calls:'—', lat:'—'},
   {v:'Azure OpenAI', m:'GPT（企业专线）', en:'Azure OpenAI', st:'调试中', mods:['gpt-4o-azure'], pin:'0.20', pout:'0.60', calls:'—', lat:'—'},
-  {v:'Mistral AI', m:'Mistral', en:'Mistral', st:'待接入', mods:['Mistral-Large-2'], pin:'0.14', pout:'0.42', calls:'—', lat:'—'}
+  {v:'Mistral AI', m:'Mistral', en:'Mistral', st:'待接入', mods:['Mistral-Large-2'], pin:'0.14', pout:'0.42', calls:'—', lat:'—'},
+  {v:'昆仑万维', m:'天工', en:'SkyWork', st:'调试中', mods:['SkyWork-3.0','SkyWork-MoE'], pin:'0.02', pout:'0.04', calls:'—', lat:'—'}
 ];
 const MODEL_LIST = [...new Set(PROVIDERS.filter(p=>p.st==='已接入').flatMap(p=>p.mods))];
 
@@ -2666,26 +2926,27 @@ function agentAccount(){
 }
 
 /* ===================== 路由 ===================== */
-const CLOUD_TITLE = {dash:'运行总览',twin:'数字孪生路口',video:'视频与识别',events:'事件中心',perception:'感知质量',devices:'路侧设备',network:'通信网络',vehicles:'车辆管理',signal:'信号配时',workorder:'运维工单',analytics:'运营分析'};
+const CLOUD_TITLE = {dash:'运行总览',map:'交通地图全览',twin:'数字孪生路口',video:'视频与识别',events:'事件中心',perception:'感知质量',devices:'路侧设备',network:'通信网络',vehicles:'车辆管理',signal:'信号配时',workorder:'运维工单',analytics:'运营分析'};
 const AGENT_TITLE = {workbench:'工作台',config:'智能体配置',knowledge:'知识库',workflow:'工作流',plugins:'插件与工具',models:'模型服务',published:'已发布',analytics:'数据看板',billing:'账户与充值',team:'团队与权限',account:'个人中心'};
-const CLOUD_RENDER = {dash:cloudDash,twin:cloudTwin,video:cloudVideo,events:cloudEvents,perception:cloudPerception,devices:cloudDevices,network:cloudNetwork,vehicles:cloudVehicles,signal:cloudSignal,workorder:cloudWorkorder,analytics:cloudAnalytics};
+const CLOUD_RENDER = {dash:cloudDash,map:cloudMap,twin:cloudTwin,video:cloudVideo,events:cloudEvents,perception:cloudPerception,devices:cloudDevices,network:cloudNetwork,vehicles:cloudVehicles,signal:cloudSignal,workorder:cloudWorkorder,analytics:cloudAnalytics};
 const AGENT_RENDER = {workbench:agentWorkbench,config:agentConfig,knowledge:agentKnowledge,workflow:agentWorkflow,plugins:agentPlugins,models:agentModels,published:agentPublished,analytics:agentAnalytics,billing:agentBilling,team:agentTeam,account:agentAccount};
 
 function goCloud(k){
   if(!CLOUD_RENDER[k]) k='dash';
   STATE.sys='cloud'; STATE.view=k;
-  stopTwin(); destroyCharts();
+  stopTwin(); stopMapTick(); destroyCharts();
   markNav(k);
   document.title = CLOUD_TITLE[k]+' - 车路云一体化云控平台 - 北京陪诺科技有限公司';
   const v=$('#view'); v.innerHTML = CLOUD_RENDER[k](); v.scrollTop=0; window.scrollTo(0,0);
   bindCloud(k); initCloudCharts(k);
   if(k==='dash'||k==='twin') startTwin();
+  if(k==='map') startMapTick();
   if(location.hash!=='#/c/'+k) history.replaceState(null,'','#/c/'+k);
 }
 function goAgent(k){
   if(!AGENT_RENDER[k]) k='workbench';
   STATE.sys='agent'; STATE.view=k;
-  stopTwin(); destroyCharts();
+  stopTwin(); stopMapTick(); destroyCharts();
   markNav(k);
   document.title = AGENT_TITLE[k]+' - AI 智能体平台 - 北京陪诺科技有限公司';
   const v=$('#view'); v.innerHTML = AGENT_RENDER[k](); v.scrollTop=0; window.scrollTo(0,0);
